@@ -95,18 +95,18 @@ const EmployeeForm =memo( () => {
         
     };
     return (
-        <div className='form-container'>
+        <div className='form-container employee-card'>
             <div className='titleRegister'><h2 className='tituloTabla'>Registrar personal</h2></div>
             <form onSubmit={handleSubmit}>
-                <div className='form-employe'>
-                    <input type="text" id="Nombre" name="Nombre" placeholder="Nombre" value={formData.Nombre} onChange={handleChange} />
-                    <input type="text" id="Apellido" name="Apellido" placeholder="Apellido" value={formData.Apellido} onChange={handleChange} />
-                    <input type="text" id="Dni" name="Dni" placeholder="DNI" value={formData.Dni} onChange={handleChange} />
-                    <input type="text" id="Cargo" name="Cargo" placeholder="Puesto" value={formData.Cargo} onChange={handleChange} />
-                    <input type="text" id="Empresa" name="Empresa" placeholder="Empresa" value={formData.Empresa} onChange={handleChange} />
+                <div className='employee-fields'>
+                    <div className="employee-field"><label htmlFor="Nombre">Nombre</label><input type="text" id="Nombre" name="Nombre" value={formData.Nombre} onChange={handleChange} /></div>
+                    <div className="employee-field"><label htmlFor="Apellido">Apellido</label><input type="text" id="Apellido" name="Apellido" value={formData.Apellido} onChange={handleChange} /></div>
+                    <div className="employee-field"><label htmlFor="Dni">DNI</label><input type="text" id="Dni" name="Dni" value={formData.Dni} onChange={handleChange} /></div>
+                    <div className="employee-field"><label htmlFor="Cargo">Puesto</label><input type="text" id="Cargo" name="Cargo" value={formData.Cargo} onChange={handleChange} /></div>
+                    <div className="employee-field"><label htmlFor="Empresa">Empresa</label><input type="text" id="Empresa" name="Empresa" value={formData.Empresa} onChange={handleChange} /></div>
                     {error && <p className="error">{error}</p>}
-                    <div className="button-container">
-                        <button type="submit">Crear</button>
+                    <div className="employee-actions">
+                        <button type="submit">Registrar persona</button>
                     </div>
                 </div>
             </form>

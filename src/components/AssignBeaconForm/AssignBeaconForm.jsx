@@ -135,30 +135,32 @@ const AssignBeaconForm = memo(() => {
     }));
 
     return (
-        <form onSubmit={handleSubmit} className='form-AsignacionBeacons'>
-            <h2 className='tituloTabla'>ASIGNAR BEACON A PERSONAL</h2>
+        <form onSubmit={handleSubmit} className='form-AsignacionBeacons assign-beacon-form'>
+            <h2 className='tituloTabla'>Asignar beacon a una persona</h2>
             {error && <p className="error">{error}</p>}
             {loading ? <p>Loading...</p> : (
                 <>
                     <div className="form-group">
+                        <label htmlFor="assign-person">Persona</label>
                         <Select
                             className='select'
                             id="personSelect"
                             options={personOptions}
                             value={selectedPerson}
                             onChange={setSelectedPerson}
-                            placeholder="Seleccione una persona"
+                            inputId="assign-person" placeholder="Selecciona una persona"
                             isClearable
                         />
                     </div>
                     <div className="form-group">
+                        <label htmlFor="assign-device">Beacon</label>
                         <Select
                             className='select'
                             id="beaconSelect"
                             options={beaconOptions}
                             value={selectedBeacon}
                             onChange={setSelectedBeacon}
-                            placeholder="Seleccione un beacon"
+                            inputId="assign-device" placeholder="Selecciona un beacon"
                             isClearable
                         />
                     </div>

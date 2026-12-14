@@ -120,3 +120,12 @@ form { min-width: 0; max-width: 100%; }
 .main .nav-control li a { min-height: 52px; height: 100%; font: 650 .875rem/1.25 system-ui,sans-serif; gap: 8px; }
 .main .nav-control li a.gold-border { border-color: #aebed0; }
 .main .nav-control li img { flex: 0 0 24px; width: 24px; }
+
+.main .container-panelControl .assign-beacon-form { grid-template-columns: minmax(0,1fr) minmax(0,1fr) auto; align-items: end; }
+.main .container-panelControl .assign-beacon-form h2 { margin-block: 0 4px; }
+.assign-beacon-form .form-group label { display: block; margin-bottom: 6px; font-size: .875rem; font-weight: 650; }
+.main .container-panelControl .assign-beacon-form button[type=submit] { width: auto; justify-self: end; white-space: normal; }
+@container (max-width: 640px) {
+ .main .container-panelControl .assign-beacon-form { grid-template-columns: minmax(0,1fr); }
+ .main .container-panelControl .assign-beacon-form button[type=submit] { justify-self: start; }
+}
