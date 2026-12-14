@@ -31,7 +31,7 @@ const ProjectTable = memo(({ data }) => {
                       
                     </tr>
                 ))}
-                {Array.from({ length: Math.max(0, 5 - visibleRows.length) }, (_, index) => (
+                {Array.from({ length: Math.max(0, 3 - visibleRows.length) }, (_, index) => (
                     <tr className="empty-event-slot" aria-hidden={visibleRows.length > 0 || index > 0} key={`empty-${index}`}>
                         <td colSpan="5">{visibleRows.length === 0 && index === 0 ? 'No hay eventos recientes' : '\u00a0'}</td>
                     </tr>
