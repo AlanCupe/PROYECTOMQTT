@@ -27,7 +27,7 @@ export const AreaTable = memo(() => {
 };
 
   return (
-    <table className="tabla">
+    <div className="table-scroll" role="region" aria-label="Tabla de datos" tabIndex={0}><table className="tabla">
       <thead>
         <tr>
           <th>Nombre</th>
@@ -75,6 +75,6 @@ export const AreaTable = memo(() => {
           </tr>
         ))}
       </tbody>
-    </table>
+    </table></div>
   );
 });

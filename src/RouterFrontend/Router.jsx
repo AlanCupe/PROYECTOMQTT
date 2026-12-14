@@ -26,8 +26,9 @@ export const Router = () => {
     return (
         <AppRouter>
             <UserProvider>
+            <div className={`app-shell ${isSidebarOpen ? "sidebar-expanded" : "sidebar-collapsed"}`}>
             <Sidebar isOpen={isSidebarOpen} toggle={() => setSidebarOpen(!isSidebarOpen)}/>
-            <div className='main' style={{ marginLeft: isSidebarOpen ? '180px' : '80px' }}>
+            <div className='main'>
                 <Routes>
                     <Route path="/" element={<Navigate to={'/dashboard'}/>}  />
                     <Route path="/dashboard" element={<Dashboard />} />
@@ -45,6 +46,7 @@ export const Router = () => {
                 </Routes>
             </div>
             <Footer/>
+            </div>
            </UserProvider>
            
         </AppRouter>

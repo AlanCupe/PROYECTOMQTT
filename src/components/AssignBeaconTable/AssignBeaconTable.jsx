@@ -139,7 +139,7 @@ const AssignBeaconTable = memo(() => {
                 <button className='btn-filter flex' onClick={() => setModalIsOpen(true)}><img src='img/filtrar.png' width={"10px"}/>Filtrar y Descargar</button>
                 <button className='btnDelete' onClick={handleDeleteAll}>❌ Eliminar Todas las Asignaciones</button>
             </div>
-            <table className='tabla'>
+            <div className="table-scroll" role="region" aria-label="Tabla de datos" tabIndex={0}><table className='tabla'>
                 <thead>
                     <tr>
                         <th>Persona</th>
@@ -164,7 +164,7 @@ const AssignBeaconTable = memo(() => {
                         );
                     })}
                 </tbody>
-            </table>
+            </table></div>
             <div className="pagination">
                 <button onClick={handlePreviousPage} disabled={page === 1}>
                     Anterior
@@ -210,7 +210,7 @@ const AssignBeaconTable = memo(() => {
                     />
                     <button onClick={applyFilters} className="filter-button">Aplicar Filtros</button>
                 </div>
-                <table className="tabla">
+                <div className="table-scroll" role="region" aria-label="Tabla de datos" tabIndex={0}><table className="tabla">
                     <thead>
                         <tr>
                             <th>Persona</th>
@@ -227,7 +227,7 @@ const AssignBeaconTable = memo(() => {
                             </tr>
                         ))}
                     </tbody>
-                </table>
+                </table></div>
                 <button onClick={handleDownload} className="download-button">Descargar en Excel</button>
             </Modal>
         </div>

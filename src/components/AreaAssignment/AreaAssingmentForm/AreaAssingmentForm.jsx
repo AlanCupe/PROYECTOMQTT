@@ -1,5 +1,5 @@
 import React, { useState, useContext, useEffect } from "react";
-import Select from 'react-select';
+import Select from '../../ResponsiveSelect';
 import Modal from 'react-modal';
 import Swal from 'sweetalert2';
 import { AreaAssigmentContext } from "../../../Context/AreaAssigmentProvider";

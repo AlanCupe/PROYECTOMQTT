@@ -9,7 +9,7 @@ const ProjectTable = memo(({ data }) => {
     }
 
     return (
-        <table className='project-table'>
+        <div className="table-scroll" role="region" aria-label="Tabla de datos" tabIndex={0}><table className='project-table'>
             <thead>
                 <tr>
                     <th>NOMBRES Y APELLIDOS</th>
@@ -32,7 +32,7 @@ const ProjectTable = memo(({ data }) => {
                     </tr>
                 ))}
             </tbody>
-        </table>
+        </table></div>
     );
 });
 

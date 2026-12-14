@@ -224,7 +224,7 @@ export const Dashboard = memo(() => {
                                     <ProjectTable data={gatewayEvents} />
                                 ) : (
                                     <div>
-                                        <table className='project-table'>
+                                        <div className="table-scroll" role="region" aria-label="Tabla de datos" tabIndex={0}><table className='project-table'>
                                             <thead>
                                                 <tr>
                                                     <th>Beacon</th>
@@ -239,7 +239,7 @@ export const Dashboard = memo(() => {
                                                     <td colSpan="5">No hay eventos recientes</td>
                                                 </tr>
                                             </tbody>
-                                        </table>
+                                        </table></div>
                                     </div>
                                 )}
                             </div>

@@ -45,7 +45,7 @@ export const GatewayTable = memo(() => {
   };
 
   return (
-    <table className='tabla'>
+    <div className="table-scroll" role="region" aria-label="Tabla de datos" tabIndex={0}><table className='tabla'>
       <thead>
         <tr>
           <th>MAC Address</th>
@@ -90,6 +90,6 @@ export const GatewayTable = memo(() => {
           </tr>
         ))}
       </tbody>
-    </table>
+    </table></div>
   );
 });
