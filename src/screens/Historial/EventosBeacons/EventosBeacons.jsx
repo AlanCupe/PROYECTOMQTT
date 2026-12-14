@@ -104,7 +104,7 @@ const EventosBeacons = memo(() => {
         Descargar Filtrado 
       </button>
       <p className="contadorRows">Total: {eventosFiltrados.length}</p>
-      <table>
+      <div className="table-scroll" role="region" aria-label="Tabla de datos" tabIndex={0}><table>
         <thead>
           <tr>
             <th>#</th>
@@ -127,7 +127,7 @@ const EventosBeacons = memo(() => {
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
 
       <div className="pagination">
         <button

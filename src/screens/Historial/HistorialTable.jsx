@@ -1,6 +1,6 @@
 import React, { useContext, useState, useMemo, memo } from 'react';
 import { HistorialContext } from '../../Context/HistorialProvider';
-import Select from 'react-select';
+import Select from '../../components/ResponsiveSelect';
 import * as XLSX from 'xlsx';
 import './HistorialTable.css';
 
@@ -101,7 +101,7 @@ const HistorialTable = memo(() => {
                
                 <button className='btnHistorial' onClick={downloadExcel}>Descargar filtrado</button>
             </div>
-            <table>
+            <div className="table-scroll" role="region" aria-label="Tabla de datos" tabIndex={0}><table>
                 <thead>
                     <tr>
                         <th>#</th> 
@@ -122,7 +122,7 @@ const HistorialTable = memo(() => {
                         </tr>
                     ))}
                 </tbody>
-            </table>
+            </table></div>
             <div className="pagination">
                 <button onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))} disabled={currentPage === 1}>Anterior</button>
                 <span>Página {currentPage} de {totalPages}</span>

@@ -100,7 +100,7 @@ export const AreaAssignmentTable = memo(() => {
           <button className="filter-button" onClick={applyFilters}>Aplicar Filtros</button>
         </div>
         <div className="modal-content">
-          <table>
+          <div className="table-scroll" role="region" aria-label="Tabla de datos" tabIndex={0}><table>
             <thead>
               <tr>
                 <th>MAC Gateway</th>
@@ -117,11 +117,11 @@ export const AreaAssignmentTable = memo(() => {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </div>
         <button className="download-button" onClick={handleDownloadFilteredReport}>Descargar Reporte Filtrado</button>
       </Modal>
-      <table>
+      <div className="table-scroll" role="region" aria-label="Tabla de datos" tabIndex={0}><table>
         <thead>
           <tr>
             <th>MAC Gateway</th>
@@ -184,7 +184,7 @@ export const AreaAssignmentTable = memo(() => {
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
     </div>
   );
 });

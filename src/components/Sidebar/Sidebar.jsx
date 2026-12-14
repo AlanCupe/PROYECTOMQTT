@@ -4,8 +4,8 @@ import { NavLink } from 'react-router-dom';
 
 const Sidebar = ({ isOpen, toggle }) => {
     return (
-        <div className={`sidebar ${isOpen ? "open" : "closed"}`}>
-            <button className="toggle-button" onClick={toggle}>
+        <nav aria-label="Navegacion principal" className={`sidebar ${isOpen ? "open" : "closed"}`}>
+            <button className="toggle-button" aria-label={isOpen ? "Contraer menu" : "Expandir menu"} aria-expanded={isOpen} onClick={toggle}>
                 {isOpen ? <img className='img-icon' src='img/arrow-left.png'/> : <img className='img-icon' src='img/arrow-right.png'/>}
             </button>
            
@@ -27,7 +27,7 @@ const Sidebar = ({ isOpen, toggle }) => {
             </NavLink>
          
 
-        </div>
+        </nav>
     );
 };
 

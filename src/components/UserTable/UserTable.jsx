@@ -254,7 +254,7 @@ const UsersTable = memo(() => {
                 <button className='btn-filter flex' onClick={fetchReportData}><img src='img/filtrar.png' alt='filtro' width={"10px"}/> Filtrar y Descargar</button>
                 <button className='btnDelete' onClick={handleDeleteAll}>❌ Eliminar Todo</button>
             </div>
-            <table className="tabla">
+            <div className="table-scroll" role="region" aria-label="Tabla de datos" tabIndex={0}><table className="tabla">
                 <thead>
                     <tr>
                         <th>Nombre</th>
@@ -300,7 +300,7 @@ const UsersTable = memo(() => {
                         </tr>
                     ))}
                 </tbody>
-            </table>
+            </table></div>
             <div className="pagination">
                 <button 
                     onClick={() => handlePageChange(currentPage - 1)} 
@@ -335,7 +335,7 @@ const UsersTable = memo(() => {
                 </div>
                 <button onClick={downloadExcel} className="btn btn-success download-button">Descargar en Excel</button>
                 <div className="modal-content">
-                    <table className="tabla">
+                    <div className="table-scroll" role="region" aria-label="Tabla de datos" tabIndex={0}><table className="tabla">
                         <thead>
                             <tr>
                                 <th>Nombre</th>
@@ -356,7 +356,7 @@ const UsersTable = memo(() => {
                                 </tr>
                             ))}
                         </tbody>
-                    </table>
+                    </table></div>
                 </div>
             </Modal>
         </>

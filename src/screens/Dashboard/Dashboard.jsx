@@ -35,9 +35,7 @@ export const Dashboard = memo(() => {
         setChartDataPorArea(dataPorArea);
     }, [filteredData, gateways]);
     
-    useEffect(() => {
-        fetchAssignments();
-    }, [eventosBeacons, gateways]);
+
 
     useEffect(() => {
         
@@ -164,11 +162,11 @@ export const Dashboard = memo(() => {
     
       
         <div className='countsContainer'>
-        <EventCountCard count={filteredData.length}  urlImg="img/totalTrabajadores.png" description="Total de Personas" className="firtsCountCard"/>
+        <EventCountCard count={filteredData.filter(event => event.TipoEvento === 'Entrada').length}  urlImg="img/totalTrabajadores.png" description="Total de Personas" className="firtsCountCard"/>
             {chartDataPorArea.map((areaData,indice) => (
                 <EventCountCard
                     key={`${areaData.area}${indice}`}
-                    count={areaData.entrada + areaData.salida}
+                    count={areaData.entrada}
                     urlImg="img/trabajadores.png"
 
                     description={`Personas en:`}
@@ -226,7 +224,7 @@ export const Dashboard = memo(() => {
                                     <ProjectTable data={gatewayEvents} />
                                 ) : (
                                     <div>
-                                        <table className='project-table'>
+                                        <div className="table-scroll" role="region" aria-label="Tabla de datos" tabIndex={0}><table className='project-table'>
                                             <thead>
                                                 <tr>
                                                     <th>Beacon</th>
@@ -241,7 +239,7 @@ export const Dashboard = memo(() => {
                                                     <td colSpan="5">No hay eventos recientes</td>
                                                 </tr>
                                             </tbody>
-                                        </table>
+                                        </table></div>
                                     </div>
                                 )}
                             </div>

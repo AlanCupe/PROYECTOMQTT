@@ -1,3 +1,4 @@
+import './DemoPanel.css';
 import { useEffect, useState } from 'react';
 import { subscribeTracking, coalesceRefresh } from '../services/trackingEvents';
 
@@ -30,7 +31,7 @@ export function DemoPanel() {
         } catch (err) { setError(err.message); }
         finally { setBusy(false); }
     };
-    return <section style={{ padding: '16px 24px', background: '#102d36', color: '#fff', position: 'relative', zIndex: 1000 }}>
+    return <section className="demo-panel">
         <strong>Demostracion con datos ficticios</strong>
         <p>{status.source === 'browser' ? 'Simulacion en este navegador. No conecta con equipos ni servidores reales. Los datos se reinician al recargar.' : 'Sin equipos ni base de datos reales.'} Registros administrativos de solo lectura.</p>
         <button disabled={busy} onClick={() => simulate('step')}>Simular deteccion</button>{' '}

@@ -144,7 +144,7 @@ export const BeaconsTable = memo(() => {
                 <h2 className='tituloTabla'>BEACONS REGISTRADOS</h2>
                 <button className='btn-filter' onClick={() => setModalIsOpen(true)}>Filtrar y Descargar</button>
             </div>
-            <table className='tabla'>
+            <div className="table-scroll" role="region" aria-label="Tabla de datos" tabIndex={0}><table className='tabla'>
                 <thead>
                     <tr>
                         <th>MAC Address</th>
@@ -186,7 +186,7 @@ export const BeaconsTable = memo(() => {
                         </tr>
                     ))}
                 </tbody>
-            </table>
+            </table></div>
             <Modal
                 isOpen={modalIsOpen}
                 onRequestClose={() => setModalIsOpen(false)}
@@ -202,7 +202,7 @@ export const BeaconsTable = memo(() => {
                 </div>
                 <button onClick={handleDownload} className='download-button'>Descargar en Excel</button>
                 <div className="modal-content">
-                    <table className="tabla">
+                    <div className="table-scroll" role="region" aria-label="Tabla de datos" tabIndex={0}><table className="tabla">
                         <thead>
                             <tr>
                                 <th>MAC Address</th>
@@ -231,7 +231,7 @@ export const BeaconsTable = memo(() => {
                                 </tr>
                             ))}
                         </tbody>
-                    </table>
+                    </table></div>
                 </div>
             </Modal>
         </div>

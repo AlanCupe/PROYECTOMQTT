@@ -1,0 +1,6 @@
+.demo-panel { padding: 16px 24px; background: #102d36; color: #fff; position: relative; z-index: 1000; font: 14px/1.5 system-ui, sans-serif; }
+.demo-panel strong { font-size: 16px; }
+.demo-panel p { margin: 6px 0 12px; }
+.demo-panel button { border: 1px solid #72dac7; border-radius: 6px; padding: 8px 14px; background: #ecfff9; color: #12342e; cursor: pointer; font: inherit; }
+.demo-panel button:disabled { opacity: .6; cursor: wait; }
+.demo-panel button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }

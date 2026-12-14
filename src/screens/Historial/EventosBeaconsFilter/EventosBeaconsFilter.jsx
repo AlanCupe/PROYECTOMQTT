@@ -1,5 +1,5 @@
 import React from 'react';
-import Select from 'react-select';
+import Select from '../../../components/ResponsiveSelect';
 import './EventosBeaconsFilter.css';
 
 const EventosBeaconsFilter = ({

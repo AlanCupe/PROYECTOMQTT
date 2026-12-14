@@ -2,7 +2,7 @@ import React, { useState, useEffect, useContext, memo } from 'react';
 import Swal from 'sweetalert2';
 import './AssignBeaconsForm.css';
 import { AssignBeaconContext } from '../../Context/AssignBeaconProvider';
-import Select from 'react-select';
+import Select from '../ResponsiveSelect';
 import { API_URL } from '../../config';
 
 const AssignBeaconForm = memo(() => {
