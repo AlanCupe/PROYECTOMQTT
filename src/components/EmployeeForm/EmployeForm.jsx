@@ -96,7 +96,7 @@ const EmployeeForm =memo( () => {
     };
     return (
         <div className='form-container'>
-            <div className='titleRegister'><h2 className='tituloTabla'>REGISTRAR PERSONAL</h2></div>
+            <div className='titleRegister'><h2 className='tituloTabla'>Registrar personal</h2></div>
             <form onSubmit={handleSubmit}>
                 <div className='form-employe'>
                     <input type="text" id="Nombre" name="Nombre" placeholder="Nombre" value={formData.Nombre} onChange={handleChange} />

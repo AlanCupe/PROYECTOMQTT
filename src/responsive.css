@@ -91,3 +91,32 @@ form { min-width: 0; max-width: 100%; }
  .main .flex2 { width: 100%; }
  .main .nav-control li { flex: 1 1 145px; }
 }
+
+
+/* Formularios del panel */
+.main .container-panelControl { padding: clamp(12px, 2.2vw, 28px); container-type: inline-size; }
+.main .container-panelControl :is(.form-employe,.form-AsignacionBeacons) {
+ display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr));
+ gap: 12px; padding: 16px; margin: 0; align-items: end;
+}
+.main .container-panelControl :is(.form-employe,.form-AsignacionBeacons) > * {
+ min-width: 0; width: 100%; margin: 0;
+}
+.main .container-panelControl :is(.form-employe,.form-AsignacionBeacons) > :is(h2,.error,.button-container) { grid-column: 1 / -1; }
+.main .container-panelControl :is(.form-employe,.form-AsignacionBeacons) :is(input,select,button[type=submit]) {
+ height: 44px; min-height: 44px; width: 100%; margin: 0;
+}
+.main .container-panelControl .form-AsignacionBeacons .form-group .select { border: 0; padding: 0; }
+.main .container-panelControl .flex1 {
+ display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,420px),1fr));
+ gap: 16px; align-items: start; padding: 0; background: transparent; box-shadow: none;
+}
+.main .container-panelControl .flex2 { width: 100%; padding: 16px; border: 1px solid #dce5ef; border-radius: 12px; background: white; box-shadow: none; }
+.main .container-panelControl .flex2 .form-employe { padding: 0; border: 0; box-shadow: none; margin-bottom: 16px; }
+.main .container-panelControl .flex2 .table-scroll > table { min-width: 0; overflow-wrap: anywhere; }
+.main .container-panelControl .flex2 :is(th,td) { padding: 10px 8px; }
+.main .container-panelControl .tituloTabla { text-align: left; font: 700 clamp(1.15rem, 2vw, 1.5rem)/1.25 system-ui,sans-serif; margin: 0 0 16px; text-transform: none; }
+.main .nav-control ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,150px),1fr)); gap: 8px; }
+.main .nav-control li a { min-height: 52px; height: 100%; font: 650 .875rem/1.25 system-ui,sans-serif; gap: 8px; }
+.main .nav-control li a.gold-border { border-color: #aebed0; }
+.main .nav-control li img { flex: 0 0 24px; width: 24px; }

@@ -54,7 +54,7 @@ export function createBrowserStore() {
         if (route === '/eventosbeacons/eventos-beacons') return [...events].reverse().map(event => ({ macBeacon: event.BeaconMacAddress, ubicacion: areas[event.GatewayID - 1].Nombre, fechaHora: event.Timestamp, usuario: event.PersonaNombreApellido, tipoEvento: event.TipoEvento }));
         if (route === '/gatewayregister' || route === '/gateways') return gateways;
         if (route === '/arearegister' || route === '/areas') return areas;
-        if (route === '/asignaciongatewaysareas') return areas.map(area => ({ AsignacionID: area.AreaID, GatewayID: area.AreaID, AreaID: area.AreaID, macGateway: gateways[area.AreaID - 1].MacAddress, areaTrabajo: area.Nombre }));
+        if (route === '/asignaciongatewaysareas') return areas.map(area => ({ AsignacionID: area.AreaID, GatewayID: area.AreaID, AreaID: area.AreaID, macGateway: gateways[area.AreaID - 1].MacAddress, areaTrabajo: area.Nombre, fechaAsignacion: gateways[area.AreaID - 1].Timestamp }));
         if (route === '/unassigned') return [];
         if (route === '/personas') return { data: names.map((name, person) => ({ PersonaID: person + 1, Nombre: name, Apellido: '', Dni: `DEMO-${person + 1}`, Cargo: 'Demostracion', Empresa: 'Empresa ficticia' })), total: 3, totalPages: 1, page: 1 };
         if (route === '/beacons') return names.map((name, person) => ({ iBeaconID: person + 1, MacAddress: `C3000000000${person + 1}`, Battery: 100 }));

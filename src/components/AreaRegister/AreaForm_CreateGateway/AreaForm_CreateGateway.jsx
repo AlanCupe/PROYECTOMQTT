@@ -36,7 +36,7 @@ export const AreaForm_CreateGateway = () => {
 
     return (
         <div>
-            <h2 className='tituloTabla'>REGISTRAR GATEWAY</h2>
+            <h2 className='tituloTabla'>Registrar gateway</h2>
             <form className='form-employe' onSubmit={handleSubmit}>
                 <input 
                     type="text" 
