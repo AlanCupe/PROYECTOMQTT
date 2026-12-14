@@ -12,8 +12,11 @@ const HistorialProvider = ({ children }) => {
     const [total, setTotal] = useState(0);
 
     useEffect(() => {
-       
+
         fetchHistorial();
+        const refresh = () => { void fetchHistorial(); };
+        window.addEventListener('tracking:records', refresh);
+        return () => window.removeEventListener('tracking:records', refresh);
     }, [page, pageSize]);
     const fetchHistorial = async () => {
         setLoading(true);

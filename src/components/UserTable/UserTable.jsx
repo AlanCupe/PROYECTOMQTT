@@ -33,7 +33,7 @@ const UsersTable = memo(() => {
 
     // Estados para la paginación
     const [currentPage, setCurrentPage] = useState(1);
-    const itemsPerPage = 50;
+    const itemsPerPage = 15;
     const [totalPages, setTotalPages] = useState(1);
 
     const memoizedUsers = useMemo(() => {
@@ -44,7 +44,10 @@ const UsersTable = memo(() => {
     }, [users]);
 
     useEffect(() => {
-        fetchUsersWithPagination(currentPage, itemsPerPage);
+        const refresh = () => fetchUsersWithPagination(currentPage, itemsPerPage);
+        refresh();
+        window.addEventListener('tracking:records', refresh);
+        return () => window.removeEventListener('tracking:records', refresh);
     }, [currentPage]);
 
     useEffect(() => {
@@ -60,6 +63,7 @@ const UsersTable = memo(() => {
             const data = await response.json();
             setUsers(data.data);
             setTotalPages(data.totalPages);
+            if (page > data.totalPages) setCurrentPage(Math.max(1, data.totalPages));
         } catch (error) {
             console.error('Error:', error);
         }
@@ -69,7 +73,7 @@ const UsersTable = memo(() => {
         const { name, value } = event.target;
         setError('');
 
-        if ((name === 'Nombre' || name === 'Apellido') && value && !/^[a-zA-Z\s]*$/.test(value)) {
+        if ((name === 'Nombre' || name === 'Apellido') && value && !/^[\p{L}\s]*$/u.test(value)) {
             setError(`El campo ${name} solo debe contener letras y espacios.`);
             return;
         } else if (name === 'Dni' && value && (!/^\d+$/.test(value) || value.length > 8)) {
@@ -153,7 +157,7 @@ const UsersTable = memo(() => {
             cancelButtonColor: '#d33',
             confirmButtonText: 'Sí, eliminar todo!'
         });
-    
+
         if (result.isConfirmed) {
             try {
                 const response = await fetch(`/personas`, {
@@ -270,29 +274,29 @@ const UsersTable = memo(() => {
                         <tr key={user.PersonaID || `tablaUser${index}`}>
                             {editingId === user.PersonaID ? (
                                 <>
-                                    <td data-label="Nombre"><input type="text" required value={editFormData.Nombre} name="Nombre" onChange={handleEditFormChange} /></td>
-                                    <td data-label="Apellido"><input type="text" required value={editFormData.Apellido} name="Apellido" onChange={handleEditFormChange} /></td>
-                                    <td data-label="Documento"><input type="text" required value={editFormData.Dni} name="Dni" onChange={handleEditFormChange} /></td>
-                                    <td data-label="Puesto"><input type="text" required value={editFormData.Cargo} name="Cargo" onChange={handleEditFormChange} /></td>
-                                    <td data-label="Empresa"><input type="text" required value={editFormData.Empresa} name="Empresa" onChange={handleEditFormChange} /></td>
+                                    <td data-label="Nombre"><input aria-label="Nombre" type="text" required value={editFormData.Nombre} name="Nombre" onChange={handleEditFormChange} /></td>
+                                    <td data-label="Apellido"><input aria-label="Apellido" type="text" required value={editFormData.Apellido} name="Apellido" onChange={handleEditFormChange} /></td>
+                                    <td data-label="Documento"><input aria-label="Dni" type="text" required value={editFormData.Dni} name="Dni" onChange={handleEditFormChange} /></td>
+                                    <td data-label="Puesto"><input aria-label="Cargo" type="text" required value={editFormData.Cargo} name="Cargo" onChange={handleEditFormChange} /></td>
+                                    <td data-label="Empresa"><input aria-label="Empresa" type="text" required value={editFormData.Empresa} name="Empresa" onChange={handleEditFormChange} /></td>
                                     <td data-label="Acciones">
                                         <div className='containerButton'>
-                                            <img onClick={() => handleSaveClick(user.PersonaID)} src='img/save.png' alt="Guardar" />
-                                            <img onClick={handleCancelClick} src='img/cancelled.png' alt="Cancelar" />
+                                            <button type="button" className="icon-action" onClick={() => handleSaveClick(user.PersonaID)} aria-label="Guardar"><img   src='img/save.png' alt="Guardar" /></button>
+                                            <button type="button" className="icon-action" onClick={handleCancelClick} aria-label="Cancelar"><img   src='img/cancelled.png' alt="Cancelar" /></button>
                                         </div>
                                     </td>
                                 </>
                             ) : (
                                 <>
-                                    <td data-label="Detalle">{user.Nombre}</td>
-                                    <td data-label="Detalle">{user.Apellido}</td>
-                                    <td data-label="Detalle">{user.Dni}</td>
-                                    <td data-label="Detalle">{user.Cargo}</td>
-                                    <td data-label="Detalle">{user.Empresa}</td>
-                                    <td data-label="Detalle">
+                                    <td data-label="Nombre">{user.Nombre}</td>
+                                    <td data-label="Apellido">{user.Apellido}</td>
+                                    <td data-label="Documento">{user.Dni}</td>
+                                    <td data-label="Puesto">{user.Cargo}</td>
+                                    <td data-label="Empresa">{user.Empresa}</td>
+                                    <td data-label="Acciones">
                                         <div className='containerButton'>
-                                            <img onClick={() => handleEditClick(user)} src='img/edit.png' alt="Editar" />
-                                            <img onClick={() => handleDelete(user.PersonaID)} src='img/delete.png' alt="Eliminar" />
+                                            <button type="button" className="icon-action" onClick={() => handleEditClick(user)} aria-label="Editar"><img   src='img/edit.png' alt="Editar" /></button>
+                                            <button type="button" className="icon-action" onClick={() => handleDelete(user.PersonaID)} aria-label="Eliminar"><img   src='img/delete.png' alt="Eliminar" /></button>
                                         </div>
                                     </td>
                                 </>
@@ -302,15 +306,15 @@ const UsersTable = memo(() => {
                 </tbody>
             </table></div>
             <div className="pagination">
-                <button 
-                    onClick={() => handlePageChange(currentPage - 1)} 
+                <button
+                    onClick={() => handlePageChange(currentPage - 1)}
                     disabled={currentPage === 1}
                 >
                     Anterior
                 </button>
                 <span>{`Página ${currentPage} de ${totalPages}`}</span>
-                <button 
-                    onClick={() => handlePageChange(currentPage + 1)} 
+                <button
+                    onClick={() => handlePageChange(currentPage + 1)}
                     disabled={currentPage === totalPages}
                 >
                     Siguiente
@@ -326,11 +330,11 @@ const UsersTable = memo(() => {
                 <button onClick={() => setModalIsOpen(false)} className="close-button">×</button>
                 <h2 className='tituloTabla'>Vista previa del reporte</h2>
                 <div className="filter-container">
-                    <input type="text" name="Nombre" placeholder="Nombre" value={filters.Nombre} onChange={handleFilterChange} className='filter-input'/>
-                    <input type="text" name="Apellido" placeholder="Apellido" value={filters.Apellido} onChange={handleFilterChange} className='filter-input'/>
-                    <input type="text" name="Dni" placeholder="Documento" value={filters.Dni} onChange={handleFilterChange} className='filter-input'/>
-                    <input type="text" name="Cargo" placeholder="Puesto" value={filters.Cargo} onChange={handleFilterChange} className='filter-input'/>
-                    <input type="text" name="Empresa" placeholder="Empresa" value={filters.Empresa} onChange={handleFilterChange} className='filter-input'/>
+                    <input aria-label="Nombre" type="text" name="Nombre" placeholder="Nombre" value={filters.Nombre} onChange={handleFilterChange} className='filter-input'/>
+                    <input aria-label="Apellido" type="text" name="Apellido" placeholder="Apellido" value={filters.Apellido} onChange={handleFilterChange} className='filter-input'/>
+                    <input aria-label="Documento" type="text" name="Dni" placeholder="Documento" value={filters.Dni} onChange={handleFilterChange} className='filter-input'/>
+                    <input aria-label="Puesto" type="text" name="Cargo" placeholder="Puesto" value={filters.Cargo} onChange={handleFilterChange} className='filter-input'/>
+                    <input aria-label="Empresa" type="text" name="Empresa" placeholder="Empresa" value={filters.Empresa} onChange={handleFilterChange} className='filter-input'/>
                     <button onClick={applyFilters} className="btn btn-primary filter-button">Aplicar Filtros</button>
                 </div>
                 <button onClick={downloadExcel} className="btn btn-success download-button">Descargar en Excel</button>

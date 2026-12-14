@@ -20,7 +20,7 @@ export const Dashboard = memo(() => {
     const [chartData, setChartData] = useState([]);
     const [chartDataPorArea, setChartDataPorArea] = useState([]);
 
-  
+
     useEffect(() => {
         const dataPorArea = gateways.map(gateway => {
             const areaNombre = getAreaNombre(gateway.MacAddress);
@@ -34,11 +34,11 @@ export const Dashboard = memo(() => {
         });
         setChartDataPorArea(dataPorArea);
     }, [filteredData, gateways]);
-    
+
 
 
     useEffect(() => {
-        
+
         updateAreas();
     }, [eventosBeacons, gateways, assignments]);
 
@@ -69,48 +69,13 @@ export const Dashboard = memo(() => {
     };
 
     const applyCustomFilter = (events) => {
-        const beaconMap = {};
-
-        events.forEach(event => {
-            const beaconKey = event.BeaconMacAddress;
-            const gateway = gateways.find(gw => gw.GatewayID === event.GatewayID && gw.isOnline);
-
-            if (gateway) {
-                if (!beaconMap[beaconKey]) {
-                    beaconMap[beaconKey] = {
-                        entry: null,
-                        exit: null,
-                        highestRssi: -Infinity,
-                        latestTimestamp: null,
-                    };
-                }
-
-                const beaconData = beaconMap[beaconKey];
-
-                if (event.TipoEvento === 'Entrada' && event.Rssi > beaconData.highestRssi) {
-                    beaconData.highestRssi = event.Rssi;
-                    beaconData.entry = event;
-                    beaconData.exit = null; // Reset salida cuando hay una nueva entrada
-                } else if (event.TipoEvento === 'Salida') {
-                    const eventDate = new Date(event.Timestamp);
-                    if (!beaconData.exit || eventDate > new Date(beaconData.exit.Timestamp)) {
-                        beaconData.exit = event;
-                        beaconData.latestTimestamp = event.Timestamp;
-                    }
-                }
-            }
-        });
-
-        const filtered = [];
-        for (const key in beaconMap) {
-            if (beaconMap[key].entry) {
-                filtered.push(beaconMap[key].entry);
-            } else if (beaconMap[key].exit) {
-                filtered.push(beaconMap[key].exit);
-            }
+        const latest = new Map();
+        for (const event of events) {
+            if (!gateways.some(gateway => gateway.GatewayID === event.GatewayID && gateway.isOnline)) continue;
+            const previous = latest.get(event.BeaconMacAddress);
+            if (!previous || new Date(event.Timestamp) >= new Date(previous.Timestamp)) latest.set(event.BeaconMacAddress, event);
         }
-
-        return filtered;
+        return [...latest.values()];
     };
 
     const countEntradaEvents = (gatewayID, events) => {
@@ -156,11 +121,11 @@ export const Dashboard = memo(() => {
     }
 
     return (
-        <>  
+        <>
         <div className='chartsContainer'>
        <h1 className='tituloTabla'>SEGUIMIENTO DE PERSONAL Y DISPOSITIVOS</h1>
-    
-      
+
+
         <div className='countsContainer'>
         <EventCountCard count={filteredData.filter(event => event.TipoEvento === 'Entrada').length}  urlImg="img/totalTrabajadores.png" description="Total de Personas" className="firtsCountCard"/>
             {chartDataPorArea.map((areaData,indice) => (
@@ -175,12 +140,12 @@ export const Dashboard = memo(() => {
             ))}
         </div>
 
-     
-       
 
-           
+
+
+
         </div>
-            
+
             <div className='chartsContainer'>
     <h2 className='tituloTabla'>Personas por Área</h2>
     <ChartBarrasPorArea data={chartDataPorArea} />
@@ -217,7 +182,7 @@ export const Dashboard = memo(() => {
                                     <img src="img/user.png" alt="usuarioDetectados" />
                                     <span>Personal: {totalEntradaEvents}</span>
                                 </p> */}
-                              
+
                             </div>
                             <div className='table-container'>
                                 <ProjectTable data={gatewayEvents} />

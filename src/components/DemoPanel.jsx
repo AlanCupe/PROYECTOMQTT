@@ -9,6 +9,16 @@ export function DemoPanel() {
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
     useEffect(() => {
+        const onError = event => setError(event.detail);
+        const clearError = () => setError('');
+        window.addEventListener('tracking:error', onError);
+        window.addEventListener('tracking:records', clearError);
+        return () => {
+            window.removeEventListener('tracking:error', onError);
+            window.removeEventListener('tracking:records', clearError);
+        };
+    }, []);
+    useEffect(() => {
         let active = true;
         let unsubscribe = () => {};
         const refresh = coalesceRefresh(async () => {

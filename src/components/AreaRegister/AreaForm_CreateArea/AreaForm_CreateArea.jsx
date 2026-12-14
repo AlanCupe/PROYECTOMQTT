@@ -28,10 +28,10 @@ const AreaForm_CreateArea = memo(() => {
         <div>
             <h2 className='tituloTabla'>Registrar área</h2>
             <form className="form-employe" onSubmit={handleSubmit}>
-             
+
              <input
                  type="text"
-                 placeholder="Area de trabajo"
+                 aria-label="Nombre del area" placeholder="Area de trabajo"
                  className="input-estandar"
                  value={nombre}
                  onChange={e => setNombre(e.target.value)}
@@ -40,7 +40,7 @@ const AreaForm_CreateArea = memo(() => {
              <button type="submit" className="boton-estandar">Crear</button>
          </form>
         </div>
-       
+
     );
 })
 

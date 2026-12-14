@@ -97,7 +97,7 @@ const AssignBeaconTable = memo(() => {
     };
 
     const applyFilters = () => {
-        const filtered = assignments.filter(assignment => 
+        const filtered = assignments.filter(assignment =>
             assignment.PersonaName.toLowerCase().includes(filters.PersonaName.toLowerCase()) &&
             assignment.BeaconMac.toLowerCase().includes(filters.BeaconMac.toLowerCase()) &&
             assignment.Timestamp.toLowerCase().includes(filters.Timestamp.toLowerCase())
@@ -118,7 +118,7 @@ const AssignBeaconTable = memo(() => {
     };
 
     const handleNextPage = () => {
-        if (page < Math.ceil(total / pageSize)) {
+        if (page < Math.max(1, Math.ceil(total / pageSize))) {
             setPage(page + 1);
         }
     };
@@ -158,7 +158,7 @@ const AssignBeaconTable = memo(() => {
                                 <td data-label="Acciones">
                                     <div className='containerButton'>
                                         {import.meta.env.VITE_STATIC_DEMO === 'true' && <button type="button" onClick={() => setEditing(assignment)}>Editar</button>}
-                                        <img onClick={() => handleDelete(assignment.AsignacionID)} src='img/delete.png' alt="Eliminar" />
+                                        <button type="button" className="icon-action" onClick={() => handleDelete(assignment.AsignacionID)} aria-label="Eliminar"><img   src='img/delete.png' alt="Eliminar" /></button>
                                     </div>
                                 </td>
                             </tr>
@@ -170,8 +170,8 @@ const AssignBeaconTable = memo(() => {
                 <button onClick={handlePreviousPage} disabled={page === 1}>
                     Anterior
                 </button>
-                <span>Página {page} de {Math.ceil(total / pageSize)}</span>
-                <button onClick={handleNextPage} disabled={page === Math.ceil(total / pageSize)}>
+                <span>Página {page} de {Math.max(1, Math.ceil(total / pageSize))}</span>
+                <button onClick={handleNextPage} disabled={page === Math.max(1, Math.ceil(total / pageSize))}>
                     Siguiente
                 </button>
             </div>
@@ -203,7 +203,7 @@ const AssignBeaconTable = memo(() => {
                     />
                     <input
                         type="text"
-                        name="Timestamp"
+                        aria-label="Fecha y hora" name="Timestamp"
                         placeholder="Fecha y Hora de Asignación"
                         value={filters.Timestamp}
                         onChange={handleFilterChange}

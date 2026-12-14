@@ -38,23 +38,23 @@ export const AreaForm_CreateGateway = () => {
         <div>
             <h2 className='tituloTabla'>Registrar gateway</h2>
             <form className='form-employe' onSubmit={handleSubmit}>
-                <input 
-                    type="text" 
-                    name="MacAddress" 
-                    placeholder='Mac Address' 
-                    value={formData.MacAddress} 
-                    required 
-                    onChange={handleChange} 
-                />
-                <input 
+                <label className="field-stack"><span>Direccion MAC</span><input
+                    type="text"
+                    aria-label="Direccion MAC" name="MacAddress"
+                    placeholder='Mac Address'
+                    value={formData.MacAddress}
+                    required
+                    onChange={handleChange}
+                /></label>
+                <label className="field-stack"><span>Fecha y hora</span><input
                     className='datetime-local'
-                    type="datetime-local" 
-                    name="Timestamp" 
-                    placeholder='Timestamp' 
-                    value={formData.Timestamp} 
-                    required 
-                    onChange={handleChange} 
-                />
+                    type="datetime-local"
+                    aria-label="Fecha y hora" name="Timestamp"
+                    placeholder='Timestamp'
+                    value={formData.Timestamp}
+                    required
+                    onChange={handleChange}
+                /></label>
                 <button type="submit">Crear</button>
             </form>
         </div>

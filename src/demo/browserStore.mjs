@@ -17,6 +17,7 @@ export function createBrowserStore() {
     const initialGateways = structuredClone(gateways);
     let events = [];
     let assignments = [];
+    let assignmentHistory = [];
     let assignmentId = 1;
     let sequence = 0;
     let tick = 0;
@@ -25,12 +26,13 @@ export function createBrowserStore() {
         const device = beacons.find(row => row.iBeaconID === person + 1);
         const receiver = gateways.find(row => row.GatewayID === gateway);
         if (!device || !receiver) return;
-        events.push({ id: ++sequence, iBeaconID: person + 1, BeaconMacAddress: device.MacAddress, GatewayID: gateway, GatewayMacAddress: receiver.MacAddress, Rssi: -55 - person * 5, Timestamp: new Date().toISOString(), TipoEvento: type, PersonaNombreApellido: assignments.find(row => row.iBeaconID === person + 1)?.PersonaName || 'Sin asignar' });
+        if (events.length >= 1000) events.shift();
+        events.push({ id: ++sequence, iBeaconID: person + 1, BeaconMacAddress: device.MacAddress, GatewayID: gateway, GatewayMacAddress: receiver.MacAddress, Rssi: -55 - person * 5, Timestamp: new Date().toISOString(), TipoEvento: type, PersonaNombreApellido: people.filter(row => row.PersonaID === assignments.find(item => item.iBeaconID === person + 1)?.PersonaID).map(row => [row.Nombre, row.Apellido].filter(Boolean).join(' '))[0] || 'Sin asignar' });
     }
     function reset() {
         areas.splice(0, areas.length, ...structuredClone(initialAreas));
         gateways.splice(0, gateways.length, ...structuredClone(initialGateways));
-        people.splice(0, people.length, ...names.map((name, i) => ({ PersonaID: i + 1, Nombre: name.split(' ')[0], Apellido: name.split(' ').slice(1).join(' '), Dni: `SIM-${String(i + 1).padStart(4, '0')}`, Cargo: ['Operador de voladura', 'Mecanico', 'Operador de chancado', 'Almacenero', 'Operadora de planta', 'Supervisora de guardia', 'Electricista'][i], Empresa: 'Operaciones Mineras Andinas' })));
+        people.splice(0, people.length, ...names.map((name, i) => ({ PersonaID: i + 1, Nombre: name.split(' ')[0], Apellido: name.split(' ').slice(1).join(' '), Dni: `9000000${i + 1}`, Cargo: ['Operador de voladura', 'Mecanico', 'Operador de chancado', 'Almacenero', 'Operadora de planta', 'Supervisora de guardia', 'Electricista'][i], Empresa: 'Operaciones Mineras Andinas' })));
         beacons.splice(0, beacons.length, ...names.map((_, i) => ({ iBeaconID: i + 1, MacAddress: `C3000000000${i + 1}`, Battery: 100 })));
         areaAssignments.splice(0, areaAssignments.length, ...areas.map(area => ({ id: area.AreaID, GatewayID: area.AreaID, AreaID: area.AreaID, macGateway: gateways[area.AreaID - 1].MacAddress, areaTrabajo: area.Nombre, fechaAsignacion: gateways[area.AreaID - 1].Timestamp })));
         for (const [name, { rows, key }] of Object.entries(resources)) nextIds[name] = rows.length + 1;
@@ -40,6 +42,7 @@ export function createBrowserStore() {
             AsignacionID: index + 1, PersonaID: index + 1, iBeaconID: index + 1,
             PersonaName, BeaconMac: beacons[index].MacAddress, Timestamp: new Date().toISOString(),
         }));
+        assignmentHistory = assignments.map(row => ({ ...row, PersonaName: row.PersonaName, fechaAsignacion: row.Timestamp, fechaBaja: null }));
         beacons.forEach(device => { const gatewayId = (device.iBeaconID - 1) % gateways.length + 1; positions.set(device.iBeaconID, gatewayId); add(device.iBeaconID - 1, gatewayId, 'Entrada'); });
     }
     reset();
@@ -51,6 +54,10 @@ export function createBrowserStore() {
             if (id !== undefined && index < 0) throw new Error('Registro inexistente');
             const removed = id === undefined ? rows.splice(0) : rows.splice(index, 1);
             const ids = new Set(removed.map(row => row[key]));
+            const ended = assignments.filter(row => ids.has(row[key]));
+            for (const item of assignmentHistory) {
+                if (!item.fechaBaja && ended.some(row => row.AsignacionID === item.AsignacionID)) item.fechaBaja = new Date().toISOString();
+            }
             if (resource === 'personas' || resource === 'beacons') assignments = assignments.filter(row => !ids.has(row[key]));
             if (resource === 'gatewayregister' || resource === 'arearegister') {
                 for (let i = areaAssignments.length - 1; i >= 0; i--) {
@@ -64,6 +71,19 @@ export function createBrowserStore() {
         const row = { ...rows[index], ...body, [key]: method === 'POST' ? nextIds[resource] : id };
         if (resource === 'arearegister') row.Nombre = body.nombre ?? body.Nombre;
         if (!String(row[required] ?? '').trim()) throw new Error('Completa los campos obligatorios');
+        if (resource === 'personas') {
+            if (!String(row.Apellido || '').trim() || !/^\d{8}$/.test(row.Dni || '')) throw Object.assign(new Error('Completa apellido y DNI de ocho digitos'), { status: 400 });
+            if (rows.some(item => item[key] !== row[key] && item.Dni === row.Dni)) throw Object.assign(new Error('El DNI ya esta registrado'), { status: 409 });
+        }
+        if (resource === 'beacons' || resource === 'gatewayregister') {
+            row.MacAddress = String(row.MacAddress).replace(/[:-]/g, '').toUpperCase();
+            if (!/^[A-F0-9]{12}$/.test(row.MacAddress)) throw Object.assign(new Error('La MAC debe tener doce caracteres hexadecimales'), { status: 400 });
+            if (rows.some(item => item[key] !== row[key] && item.MacAddress === row.MacAddress)) throw Object.assign(new Error('La MAC ya esta registrada'), { status: 409 });
+        }
+        if (resource === 'arearegister' && rows.some(item => item[key] !== row[key] && item.Nombre.trim().toLocaleLowerCase() === row.Nombre.trim().toLocaleLowerCase())) throw new Error('El area ya existe');
+        for (const field of ['Timestamp', 'fechaAsignacion']) {
+            if (row[field] && Number.isNaN(new Date(row[field]).getTime())) throw new Error('Fecha invalida');
+        }
         if (resource === 'asignaciongatewaysareas') {
             const gateway = gateways.find(item => item.MacAddress === row.macGateway);
             const area = areas.find(item => item.Nombre === row.areaTrabajo);
@@ -81,7 +101,7 @@ export function createBrowserStore() {
         if (route === '/demo/status') return status();
         if (route === '/demo/reset' && method === 'POST') { reset(); return status(); }
         if (route === '/demo/step' && method === 'POST') {
-            if (sequence >= 1000) throw new Error('Reinicia la demo para continuar');
+
             if (!beacons.length || !gateways.length) return status();
             const device = beacons[Math.floor(tick / 2) % beacons.length];
             const previous = positions.get(device.iBeaconID);
@@ -99,17 +119,25 @@ export function createBrowserStore() {
         if ((route === '/assignbeacon' && method === 'POST') || (/^\/assignbeacon\/\d+$/.test(route) && method === 'PUT')) {
             const editing = method === 'PUT' ? assignments.find(row => row.AsignacionID === Number(route.split('/').pop())) : null;
             if (method === 'PUT' && !editing) throw new Error('Asignacion inexistente');
-            const person = request('/personas').data.find(row => row.PersonaID === body.PersonaID);
-            const beacon = request('/beacons').find(row => row.iBeaconID === body.iBeaconID);
+            const person = people.find(row => row.PersonaID === body.PersonaID);
+            const beacon = beacons.find(row => row.iBeaconID === body.iBeaconID);
             if (!person || !beacon || assignments.some(row => row !== editing && (row.PersonaID === person.PersonaID || row.iBeaconID === beacon.iBeaconID))) {
                 throw new Error('Selecciona una persona y un beacon disponibles');
             }
             const row = { AsignacionID: editing?.AsignacionID ?? ++assignmentId, PersonaID: person.PersonaID, iBeaconID: beacon.iBeaconID, PersonaName: [person.Nombre, person.Apellido].filter(Boolean).join(' '), BeaconMac: beacon.MacAddress, Timestamp: new Date().toISOString() };
-            if (editing) assignments[assignments.indexOf(editing)] = row;
+            if (editing) {
+                const previous = assignmentHistory.find(item => item.AsignacionID === editing.AsignacionID && !item.fechaBaja);
+                if (previous) previous.fechaBaja = new Date().toISOString();
+                assignments[assignments.indexOf(editing)] = row;
+            }
             else assignments.unshift(row);
+            assignmentHistory.unshift({ ...row, fechaAsignacion: row.Timestamp, fechaBaja: null });
             return row;
         }
         if (method === 'DELETE' && /^\/assignbeacon(?:\/\d+)?$/.test(route)) {
+            for (const item of assignmentHistory) {
+                if (!item.fechaBaja && (route === '/assignbeacon' || item.AsignacionID === Number(route.split('/').pop()))) item.fechaBaja = new Date().toISOString();
+            }
             assignments = route === '/assignbeacon' ? [] : assignments.filter(row => row.AsignacionID !== Number(route.split('/').pop()));
             return { message: 'Asignacion simulada eliminada' };
         }
@@ -121,7 +149,7 @@ export function createBrowserStore() {
         if (route === '/eventosbeacons/eventos2') {
             const latest = new Map();
             for (const event of events) latest.set(`${event.iBeaconID}:${event.GatewayID}`, event);
-            return [...latest.values()];
+            return [...latest.values()].filter(event => beacons.some(row => row.iBeaconID === event.iBeaconID) && gateways.some(row => row.GatewayID === event.GatewayID));
         }
         if (route === '/eventosbeacons/eventos') return [...events];
         if (route === '/eventosbeacons/eventos-beacons') return [...events].reverse().map(event => ({ macBeacon: event.BeaconMacAddress, ubicacion: areas.find(area => area.AreaID === areaAssignments.find(row => row.GatewayID === event.GatewayID)?.AreaID)?.Nombre || event.GatewayMacAddress, fechaHora: event.Timestamp, usuario: event.PersonaNombreApellido, tipoEvento: event.TipoEvento }));
@@ -132,23 +160,28 @@ export function createBrowserStore() {
             areaTrabajo: areas.find(item => item.AreaID === row.AreaID).Nombre,
         }));
         if (route === '/unassigned') return gateways.filter(gateway => !areaAssignments.some(row => row.GatewayID === gateway.GatewayID));
-        if (route === '/personas') return { data: [...people], total: people.length, totalPages: 1, page: 1 };
+        if (route === '/report/reportData') return [...people];
+        if (route === '/personas') {
+            const page = Math.max(1, Number(url.searchParams.get('page')) || 1);
+            const limit = Math.min(100, Math.max(1, Number(url.searchParams.get('limit')) || 50));
+            return { data: people.slice((page - 1) * limit, page * limit), total: people.length, totalPages: Math.max(1, Math.ceil(people.length / limit)), page };
+        }
         if (route === '/beacons') return [...beacons];
         if (route === '/assignbeacon/unassigned') {
             const excludedId = Number(url.searchParams.get('editing'));
             return {
-            people: request('/personas').data.filter(person => !assignments.some(row => row.AsignacionID !== excludedId && row.PersonaID === person.PersonaID)),
-            beacons: request('/beacons').filter(beacon => !assignments.some(row => row.AsignacionID !== excludedId && row.iBeaconID === beacon.iBeaconID)),
+            people: people.filter(person => !assignments.some(row => row.AsignacionID !== excludedId && row.PersonaID === person.PersonaID)),
+            beacons: beacons.filter(beacon => !assignments.some(row => row.AsignacionID !== excludedId && row.iBeaconID === beacon.iBeaconID)),
         };
         }
         if (route === '/assignbeacon') return {
-            data: assignments.map(row => ({ ...row,
+            data: assignments.slice((Math.max(1, Number(url.searchParams.get('page')) || 1) - 1) * (Number(url.searchParams.get('pageSize')) || 50), Math.max(1, Number(url.searchParams.get('page')) || 1) * (Number(url.searchParams.get('pageSize')) || 50)).map(row => ({ ...row,
                 PersonaName: people.filter(person => person.PersonaID === row.PersonaID).map(person => [person.Nombre, person.Apellido].filter(Boolean).join(' '))[0],
                 BeaconMac: beacons.find(beacon => beacon.iBeaconID === row.iBeaconID).MacAddress,
             })), total: assignments.length,
         };
         if (route === '/historial1' || route === '/historial1/archivo') {
-            const rows = [...events].reverse().map(event => ({ ...event, PersonaName: event.PersonaNombreApellido, BeaconMac: event.BeaconMacAddress, fechaAsignacion: event.Timestamp, fechaBaja: event.TipoEvento === 'Salida' ? event.Timestamp : null }));
+            const rows = [...assignmentHistory].sort((a, b) => b.AsignacionID - a.AsignacionID);
             return { data: rows, total: rows.length };
         }
         throw new Error('Esta funcion no esta disponible en la demostracion');

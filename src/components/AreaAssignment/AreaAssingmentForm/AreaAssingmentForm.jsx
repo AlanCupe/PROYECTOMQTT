@@ -61,6 +61,7 @@ export const AreaAssingmentForm = () => {
     try {
       const response = await fetch(`/area-assignments-report/download?macGateway=${filters.macGateway}&areaTrabajo=${filters.areaTrabajo}&fechaAsignacion=${filters.fechaAsignacion}`);
       if (response.ok) {
+        if (!response.ok) throw new Error('No se pudo generar el reporte');
         const blob = await response.blob();
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -91,7 +92,7 @@ export const AreaAssingmentForm = () => {
     <div>
       <form onSubmit={handleSubmit} className="form-AsignacionBeacons">
         <div className="form-group">
-          <Select
+          <Select aria-label="Seleccionar opcion"
             className='select'
             name="macGateway"
             value={formData.macGateway}
@@ -102,7 +103,7 @@ export const AreaAssingmentForm = () => {
           />
         </div>
         <div className="form-group">
-          <Select
+          <Select aria-label="Seleccionar opcion"
             className='select'
             name="areaTrabajo"
             value={formData.areaTrabajo}
@@ -116,14 +117,14 @@ export const AreaAssingmentForm = () => {
           <input
             className='input'
             type="datetime-local"
-            name="fechaAsignacion"
+            aria-label="Fecha de asignacion" name="fechaAsignacion"
             value={formData.fechaAsignacion}
             onChange={(e) => setFormData({ ...formData, fechaAsignacion: e.target.value })}
           />
         </div>
         <button className='button' type="submit">Asignar</button>
       </form>
-     
+
       <Modal
         isOpen={modalIsOpen}
         onRequestClose={() => setModalIsOpen(false)}
@@ -134,7 +135,7 @@ export const AreaAssingmentForm = () => {
         <h2>Filtrar Asignaciones</h2>
         <button onClick={() => setModalIsOpen(false)}>Cerrar</button>
         <div className="filters">
-          <Select
+          <Select aria-label="Seleccionar opcion"
             className='select'
             name="macGateway"
             value={gatewayOptions.find(option => option.value === filters.macGateway)}
@@ -143,7 +144,7 @@ export const AreaAssingmentForm = () => {
             placeholder="Seleccione un Gateway"
             isClearable
           />
-          <Select
+          <Select aria-label="Seleccionar opcion"
             className='select'
             name="areaTrabajo"
             value={areaOptions.find(option => option.value === filters.areaTrabajo)}
@@ -155,7 +156,7 @@ export const AreaAssingmentForm = () => {
           <input
             className='input'
             type="datetime-local"
-            name="fechaAsignacion"
+            aria-label="Fecha de asignacion" name="fechaAsignacion"
             value={filters.fechaAsignacion}
             onChange={(e) => setFilters({ ...filters, fechaAsignacion: e.target.value })}
           />

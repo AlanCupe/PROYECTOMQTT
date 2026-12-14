@@ -17,14 +17,14 @@ const EmployeeForm =memo( () => {
 
     const handleChange = (e) => {
         const { name, value } = e.target;
-        
+
         // Validación para el DNI
         if (name === 'Dni' && value && !/^\d*$/.test(value)) {
             setError('El DNI solo debe contener números.');
             return;
         }
         // Validación para Nombre y Apellido, solo permitir letras y espacios
-        if ((name === 'Nombre' || name === 'Apellido') && value && !/^[a-zA-Z\s]*$/.test(value)) {
+        if ((name === 'Nombre' || name === 'Apellido') && value && !/^[\p{L}\s]*$/u.test(value)) {
             setError('El ' + name + ' solo debe contener letras y espacios.');
             return;
         } else {
@@ -53,18 +53,10 @@ const EmployeeForm =memo( () => {
             },
             body: JSON.stringify(formData)
         })
-        .then(response => {
-            if (!response.ok) {
-                if (response.status === 400) {
-                    response.json().then(data => {
-                        setError(data.message);
-                        throw new Error(data.message);
-                    });
-                } else {
-                    throw new Error('Network response was not ok.');
-                }
-            }
-            return response.json();
+        .then(async response => {
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.message || 'No se pudo crear el empleado');
+            return data;
         })
         .then(data => {
             addUser(data);
@@ -87,23 +79,23 @@ const EmployeeForm =memo( () => {
             console.error('Error:', error);
             Swal.fire({
                 title: 'Error',
-                text: 'No se pudo crear el empleado',
+                text: error.message,
                 icon: 'error',
                 confirmButtonText: 'Cerrar'
             });
         });
-        
+
     };
     return (
         <div className='form-container employee-card'>
             <div className='titleRegister'><h2 className='tituloTabla'>Registrar personal</h2></div>
             <form onSubmit={handleSubmit}>
                 <div className='employee-fields'>
-                    <div className="employee-field"><label htmlFor="Nombre">Nombre</label><input type="text" id="Nombre" name="Nombre" value={formData.Nombre} onChange={handleChange} /></div>
-                    <div className="employee-field"><label htmlFor="Apellido">Apellido</label><input type="text" id="Apellido" name="Apellido" value={formData.Apellido} onChange={handleChange} /></div>
-                    <div className="employee-field"><label htmlFor="Dni">DNI</label><input type="text" id="Dni" name="Dni" value={formData.Dni} onChange={handleChange} /></div>
-                    <div className="employee-field"><label htmlFor="Cargo">Puesto</label><input type="text" id="Cargo" name="Cargo" value={formData.Cargo} onChange={handleChange} /></div>
-                    <div className="employee-field"><label htmlFor="Empresa">Empresa</label><input type="text" id="Empresa" name="Empresa" value={formData.Empresa} onChange={handleChange} /></div>
+                    <div className="employee-field"><label htmlFor="Nombre">Nombre</label><input aria-label="Nombre" type="text" id="Nombre" name="Nombre" value={formData.Nombre} onChange={handleChange} /></div>
+                    <div className="employee-field"><label htmlFor="Apellido">Apellido</label><input aria-label="Apellido" type="text" id="Apellido" name="Apellido" value={formData.Apellido} onChange={handleChange} /></div>
+                    <div className="employee-field"><label htmlFor="Dni">DNI</label><input aria-label="Dni" type="text" id="Dni" name="Dni" value={formData.Dni} onChange={handleChange} /></div>
+                    <div className="employee-field"><label htmlFor="Cargo">Puesto</label><input aria-label="Cargo" type="text" id="Cargo" name="Cargo" value={formData.Cargo} onChange={handleChange} /></div>
+                    <div className="employee-field"><label htmlFor="Empresa">Empresa</label><input aria-label="Empresa" type="text" id="Empresa" name="Empresa" value={formData.Empresa} onChange={handleChange} /></div>
                     {error && <p className="error">{error}</p>}
                     <div className="employee-actions">
                         <button type="submit">Registrar persona</button>

@@ -11,9 +11,9 @@ const HistorialTable = memo(() => {
     const [fechaAsignacionFilter, setFechaAsignacionFilter] = useState('');
     const [fechaBajaFilter, setFechaBajaFilter] = useState('');
     const [currentPage, setCurrentPage] = useState(1);
-    const [itemsPerPage, setItemsPerPage] = useState(20);
+    const [itemsPerPage, setItemsPerPage] = useState(15);
 
-    const totalPages = Math.max(1, Math.ceil(historial.length / itemsPerPage));
+
 
     const handleFilterChange = (event, setFilterFunc) => {
         setFilterFunc(event.target.value);
@@ -22,31 +22,32 @@ const HistorialTable = memo(() => {
     const filteredHistorial = historial.filter(entry => {
         const personaMatches = entry.PersonaName.toLowerCase().includes(filter.toLowerCase());
         const beaconMatches = entry.BeaconMac.includes(beaconFilter);
-    
+
         // Convertir las fechas de los datos y los filtros a objetos Date
         const entryFechaAsignacion = new Date(entry.fechaAsignacion);
         const filterFechaAsignacionStart = fechaAsignacionFilter ? new Date(fechaAsignacionFilter) : null;
         const filterFechaAsignacionEnd = filterFechaAsignacionStart ? new Date(filterFechaAsignacionStart.getFullYear(), filterFechaAsignacionStart.getMonth(), filterFechaAsignacionStart.getDate(), 23, 59, 59) : null;
-    
+
         const entryFechaBaja = entry.fechaBaja ? new Date(entry.fechaBaja) : null;
         const filterFechaBajaStart = fechaBajaFilter ? new Date(fechaBajaFilter) : null;
         const filterFechaBajaEnd = filterFechaBajaStart ? new Date(filterFechaBajaStart.getFullYear(), filterFechaBajaStart.getMonth(), filterFechaBajaStart.getDate(), 23, 59, 59) : null;
-    
+
         // Comparar las fechas incluyendo horas, minutos y segundos
         const fechaAsignacionMatches = !filterFechaAsignacionStart || (
             entryFechaAsignacion >= filterFechaAsignacionStart &&
             entryFechaAsignacion <= filterFechaAsignacionEnd
         );
-    
+
         const fechaBajaMatches = !filterFechaBajaStart || (
             entryFechaBaja &&
             entryFechaBaja >= filterFechaBajaStart &&
             entryFechaBaja <= filterFechaBajaEnd
         );
-    
+
         return personaMatches && beaconMatches && fechaAsignacionMatches && fechaBajaMatches;
     });
 
+    const totalPages = Math.max(1, Math.ceil(filteredHistorial.length / itemsPerPage));
     const indexOfLastItem = currentPage * itemsPerPage;
     const indexOfFirstItem = indexOfLastItem - itemsPerPage;
     const currentItems = filteredHistorial.slice(indexOfFirstItem, indexOfLastItem);
@@ -102,17 +103,17 @@ const HistorialTable = memo(() => {
                 className='selecth'
             />
                 <input
-                    type="datetime-local"
+                    aria-label="Fecha de asignacion" type="datetime-local"
                     value={fechaAsignacionFilter}
                     onChange={e => handleFilterChange(e, setFechaAsignacionFilter)}
                 />
-               
+
                 <button className='btnHistorial' onClick={downloadExcel}>Descargar filtrado</button>
             </div>
             <div className="table-scroll" role="region" aria-label="Tabla de datos" tabIndex={0}><table>
                 <thead>
                     <tr>
-                        <th>#</th> 
+                        <th>#</th>
                         <th>Persona</th>
                         <th>Beacon</th>
                         <th>Fecha de Asignación</th>

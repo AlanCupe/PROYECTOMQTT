@@ -10,6 +10,8 @@ export const AreaRegisterProvider = ({ children }) => {
 
   useEffect(() => {
     fetchAreas();
+    window.addEventListener('tracking:records', fetchAreas);
+    return () => window.removeEventListener('tracking:records', fetchAreas);
   }, []);
 
   const fetchAreas = async () => {

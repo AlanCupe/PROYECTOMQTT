@@ -13,6 +13,9 @@ export const AreaAssigmentProvider = ({ children }) => {
     fetchAssignments();
     fetchAvailableGateways();
     fetchAreas();
+    const refresh = () => { fetchAssignments(); fetchAvailableGateways(); fetchAreas(); };
+    window.addEventListener('tracking:records', refresh);
+    return () => window.removeEventListener('tracking:records', refresh);
   }, []);
 
   const fetchAssignments = async () => {

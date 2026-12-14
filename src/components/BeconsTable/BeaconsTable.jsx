@@ -156,11 +156,11 @@ export const BeaconsTable = memo(() => {
                         <tr key={beacon.iBeaconID || index}>
                             {editingId === beacon.iBeaconID ? (
                                 <>
-                                    <td data-label="MAC Address"><input type="text" name="MacAddress" value={editFormData.MacAddress} onChange={handleEditFormChange} /></td>
+                                    <td data-label="MAC Address"><input aria-label="MacAddress" type="text" name="MacAddress" value={editFormData.MacAddress} onChange={handleEditFormChange} /></td>
                                     <td data-label="Acciones">
                                         <div className='containerButton'>
-                                            <img onClick={() => handleSaveClick(beacon.iBeaconID)} src='img/save.png' alt="Guardar" />
-                                            <img onClick={handleCancelClick} src='img/cancelled.png' alt="Cancelar" />
+                                            <button type="button" className="icon-action" onClick={() => handleSaveClick(beacon.iBeaconID)} aria-label="Guardar"><img   src='img/save.png' alt="Guardar" /></button>
+                                            <button type="button" className="icon-action" onClick={handleCancelClick} aria-label="Cancelar"><img   src='img/cancelled.png' alt="Cancelar" /></button>
                                         </div>
                                     </td>
                                 </>
@@ -169,16 +169,16 @@ export const BeaconsTable = memo(() => {
                                     <td data-label="Detalle">{beacon.MacAddress}</td>
                                     <td data-label="Detalle">
                                         <div className='containerButton'>
-                                            <img
-                                                onClick={() => handleEditClick(beacon)}
+                                            <button type="button" className="icon-action" onClick={() => handleEditClick(beacon)} aria-label="Editar"><img
+
                                                 src='img/edit.png'
                                                 alt="Editar"
-                                            />
-                                            <img
-                                                onClick={() => handleDelete(beacon.iBeaconID)}
+                                            /></button>
+                                            <button type="button" className="icon-action" onClick={() => handleDelete(beacon.iBeaconID)} aria-label="Eliminar"><img
+
                                                 src='img/delete.png'
                                                 alt="Eliminar"
-                                            />
+                                            /></button>
                                         </div>
                                     </td>
                                 </>
@@ -197,7 +197,7 @@ export const BeaconsTable = memo(() => {
                 <button className="close-button" onClick={() => setModalIsOpen(false)}>x</button>
                 <h2 className='tituloTabla'>Filtrar Beacons</h2>
                 <div className="filter-container">
-                    <input type="text" className='filter-input' name="MacAddress" value={filters.MacAddress} onChange={handleFilterChange} placeholder='  MAC Address:' />
+                    <input aria-label="  MAC Address:" type="text" className='filter-input' name="MacAddress" value={filters.MacAddress} onChange={handleFilterChange} placeholder='  MAC Address:' />
                     <button className='filter-button' onClick={applyFilters}>Aplicar Filtros</button>
                 </div>
                 <button onClick={handleDownload} className='download-button'>Descargar en Excel</button>

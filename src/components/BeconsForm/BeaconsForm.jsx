@@ -30,19 +30,19 @@ export const BeaconsForm = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-    
+
         if (formData.MacAddress.replace(/[:-]/g, "").length !== 12) {
             setError('El MAC Address debe tener exactamente 12 caracteres hexadecimales.');
             Swal.fire('Error', 'El MAC Address debe tener exactamente 12 caracteres hexadecimales.', 'error');
             return;
         }
-    
+
         const macExists = beacons.some(beacon => beacon.MacAddress === formData.MacAddress);
         if (macExists) {
             Swal.fire('Error', 'La dirección MAC ya está registrada.', 'error');
             return;
         }
-    
+
         fetch(`/beacons`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -80,7 +80,7 @@ export const BeaconsForm = () => {
         <form onSubmit={handleSubmit} className='form-beacon'>
             <h2 className='tituloTabla'>REGISTRAR NUEVO BEACON</h2>
             <div className="form-input">
-                <input type="text" name="MacAddress" value={formData.MacAddress} onChange={handleChange} required placeholder='MAC Address' />
+                <label className="field-stack"><span>MAC Address</span><input aria-label="MAC Address" type="text" name="MacAddress" value={formData.MacAddress} onChange={handleChange} required placeholder='MAC Address' /></label>
                 <button type="submit">Crear Beacon</button>
             </div>
         </form>

@@ -21,6 +21,7 @@ export const UserProvider = ({ children }) => {
             }
         };
         fetchData();
+
     }, [updateTrigger]);
 
     const addUser = (user) => {

@@ -8,7 +8,7 @@ const AssignBeaconProvider = ({ children }) => {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
     const [page, setPage] = useState(1);
-    const [pageSize] = useState(50); /*CAMBIANDO PAGINACION DE 50 A 5, SI DESEAS*/
+    const [pageSize] = useState(15); /*CAMBIANDO PAGINACION DE 50 A 5, SI DESEAS*/
     const [total, setTotal] = useState(0);
 
     useEffect(() => {
@@ -32,6 +32,8 @@ const AssignBeaconProvider = ({ children }) => {
         };
 
         fetchAssignments();
+        window.addEventListener('tracking:records', fetchAssignments);
+        return () => window.removeEventListener('tracking:records', fetchAssignments);
     }, [page, pageSize]);
 
     return (

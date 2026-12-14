@@ -13,7 +13,7 @@ const EventosBeacons = memo(() => {
   const [filtroUbicacion, setFiltroUbicacion] = useState("");
   const [filtroTipoEvento, setFiltroTipoEvento] = useState("");
   const [paginaActual, setPaginaActual] = useState(1);
-  const [eventosPorPagina, setEventosPorPagina] = useState(20);
+  const [eventosPorPagina, setEventosPorPagina] = useState(15);
 
   const usuarios = eventos.map((evento) => evento.usuario);
   const macs = eventos.map((evento) => evento.macBeacon);
@@ -31,6 +31,8 @@ const EventosBeacons = memo(() => {
     };
 
     fetchEventos();
+    window.addEventListener('tracking:updated', fetchEventos);
+    return () => window.removeEventListener('tracking:updated', fetchEventos);
   }, []);
 
   // Agrega este useEffect después de tus estados y el useEffect existente para la carga de datos
@@ -60,7 +62,7 @@ const EventosBeacons = memo(() => {
       evento.tipoEvento?.toLowerCase().includes(filtroTipoEvento.toLowerCase())
     );
   });
-  const totalPaginas = Math.ceil(eventosFiltrados.length / eventosPorPagina);
+  const totalPaginas = Math.max(1, Math.ceil(eventosFiltrados.length / eventosPorPagina));
   const indexDelUltimoEvento = paginaActual * eventosPorPagina;
   const indexDelPrimerEvento = indexDelUltimoEvento - eventosPorPagina;
   const eventosActuales = eventosFiltrados.slice(

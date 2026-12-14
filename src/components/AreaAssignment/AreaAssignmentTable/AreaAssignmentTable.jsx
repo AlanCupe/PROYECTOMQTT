@@ -94,9 +94,9 @@ export const AreaAssignmentTable = memo(() => {
         <button className="close-button" onClick={() => setModalIsOpen(false)}>×</button>
         <h2>Filtrar Asignaciones</h2>
         <div className="filter-container">
-          <input type="text" name="macGateway" value={filters.macGateway} onChange={handleFilterChange}  className="filter-input" placeholder="MAC Gateway:"/>
-          <input type="text" name="areaTrabajo" value={filters.areaTrabajo} onChange={handleFilterChange}  className="filter-input" placeholder="  Área de Trabajo:"/>
-          <input type="text" name="fechaAsignacion" value={filters.fechaAsignacion} onChange={handleFilterChange} className="filter-input" placeholder="Fecha de Asignación:" />
+          <input aria-label="MAC Gateway:" type="text" name="macGateway" value={filters.macGateway} onChange={handleFilterChange}  className="filter-input" placeholder="MAC Gateway:"/>
+          <input aria-label="  Área de Trabajo:" type="text" name="areaTrabajo" value={filters.areaTrabajo} onChange={handleFilterChange}  className="filter-input" placeholder="  Área de Trabajo:"/>
+          <input aria-label="Fecha de Asignación:" type="text" name="fechaAsignacion" value={filters.fechaAsignacion} onChange={handleFilterChange} className="filter-input" placeholder="Fecha de Asignación:" />
           <button className="filter-button" onClick={applyFilters}>Aplicar Filtros</button>
         </div>
         <div className="modal-content">
@@ -174,13 +174,13 @@ export const AreaAssignmentTable = memo(() => {
               <td data-label="Acciones">
                 {editData && editData.id === item.id ? (
                   <div className='containerButton'>
-                    <img onClick={handleSave} src='img/save.png' alt="Guardar" />
-                    <img onClick={handleCancelClick} src='img/cancelled.png' alt="Cancelar" />
+                    <button type="button" className="icon-action" onClick={handleSave} aria-label="Guardar"><img   src='img/save.png' alt="Guardar" /></button>
+                    <button type="button" className="icon-action" onClick={handleCancelClick} aria-label="Cancelar"><img   src='img/cancelled.png' alt="Cancelar" /></button>
                   </div>
                 ) : (
                   <div className='containerButton'>
-                    <img onClick={() => handleEdit(item)} src='img/edit.png' alt="Editar" />
-                    <img onClick={() => handleDelete(item.id)} src='img/delete.png' alt="Eliminar" />
+                    <button type="button" className="icon-action" onClick={() => handleEdit(item)} aria-label="Editar"><img   src='img/edit.png' alt="Editar" /></button>
+                    <button type="button" className="icon-action" onClick={() => handleDelete(item.id)} aria-label="Eliminar"><img   src='img/delete.png' alt="Eliminar" /></button>
                   </div>
                 )}
               </td>

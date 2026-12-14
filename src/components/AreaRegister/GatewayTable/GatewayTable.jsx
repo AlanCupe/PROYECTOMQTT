@@ -17,7 +17,7 @@ export const GatewayTable = memo(() => {
   const handleEdit = (gateway) => {
     setEditGateway(gateway);
     setNewMacAddress(gateway.MacAddress);
-    setNewTimestamp(formatDate(gateway.Timestamp));
+    setNewTimestamp(new Date(new Date(gateway.Timestamp).getTime() - new Date(gateway.Timestamp).getTimezoneOffset() * 60000).toISOString().slice(0, 16));
   };
 
   const handleDelete = async (id) => {
@@ -36,7 +36,7 @@ export const GatewayTable = memo(() => {
         setError("Error al actualizar el gateway");
     }
   };
-  
+
 
   const handleCancelClick = () => {
     setEditGateway(null);
@@ -66,7 +66,7 @@ export const GatewayTable = memo(() => {
             <td data-label="Timestamp">
               {editGateway && editGateway.GatewayID === gateway.GatewayID ? (
                 <input
-                  type="text"
+                  type="datetime-local"
                   value={newTimestamp}
                   onChange={e => setNewTimestamp(e.target.value)}
                 />
@@ -77,13 +77,13 @@ export const GatewayTable = memo(() => {
             <td data-label="Acciones">
               {editGateway && editGateway.Timestamp === gateway.Timestamp ? (
                 <div className='containerButton'>
-                  <img onClick={handleSave} src='img/save.png' alt="Save" />
-                  <img onClick={handleCancelClick} src='img/cancelled.png' alt="Cancel" />
+                  <button type="button" className="icon-action" onClick={handleSave} aria-label="Save"><img   src='img/save.png' alt="Save" /></button>
+                  <button type="button" className="icon-action" onClick={handleCancelClick} aria-label="Cancel"><img   src='img/cancelled.png' alt="Cancel" /></button>
                 </div>
               ) : (
                 <div className='containerButton'>
-                  <img onClick={() => handleEdit(gateway)} src='img/edit.png' alt="Edit" />
-                  <img onClick={() => handleDelete(gateway.GatewayID)} src='img/delete.png' alt="Delete" />
+                  <button type="button" className="icon-action" onClick={() => handleEdit(gateway)} aria-label="Edit"><img   src='img/edit.png' alt="Edit" /></button>
+                  <button type="button" className="icon-action" onClick={() => handleDelete(gateway.GatewayID)} aria-label="Delete"><img   src='img/delete.png' alt="Delete" /></button>
                 </div>
               )}
             </td>

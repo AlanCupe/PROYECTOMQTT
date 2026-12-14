@@ -24,6 +24,8 @@ export const BeaconProvider = ({ children }) => {
             }
         };
         fetchBeacons();
+        window.addEventListener('tracking:records', fetchBeacons);
+        return () => window.removeEventListener('tracking:records', fetchBeacons);
     }, [updateTrigger]);
 
     const addBeacon = (beacon) => {

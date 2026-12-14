@@ -39,7 +39,7 @@ export const AreaTable = memo(() => {
           <tr key={area.AreaID}>
             <td data-label="Nombre">
               {editArea && editArea.AreaID === area.AreaID ? (
-                <input
+                <input aria-label="Nombre del ?rea"
                   value={newAreaName}
                   onChange={(e) => setNewAreaName(e.target.value)}
                 />
@@ -50,24 +50,21 @@ export const AreaTable = memo(() => {
             <td data-label="Acciones">
               {editArea && editArea.AreaID === area.AreaID ? (
                 <>
-               
+
                 <div className='containerButton'>
-                                    <img onClick={handleSave} src='img/save.png'/>
-                                   <img onClick={handleCancelClick} src="img/cancelled.png"/>
+                                    <button type="button" className="icon-action" onClick={handleSave} aria-label="Guardar area"><img alt="Guardar" src='img/save.png'/></button>
+                                   <button type="button" className="icon-action" onClick={handleCancelClick} aria-label="Cancelar"><img alt="Cancelar" src="img/cancelled.png"/></button>
 
 
                                     </div>
               </>
-                
+
               ) : (
                 <>
                   <div className="containerButton">
-                    <img onClick={() => handleEdit(area)} src="img/edit.png" />
+                    <button type="button" className="icon-action" onClick={() => handleEdit(area)} aria-label="Editar area"><img alt="Editar" src="img/edit.png" /></button>
 
-                    <img
-                      onClick={() => handleDelete(area.AreaID)}
-                      src="img/delete.png"
-                    />
+                    <button type="button" className="icon-action" onClick={() => handleDelete(area.AreaID)} aria-label="Eliminar area"><img src="img/delete.png" alt="Eliminar" /></button>
                   </div>
                 </>
               )}
