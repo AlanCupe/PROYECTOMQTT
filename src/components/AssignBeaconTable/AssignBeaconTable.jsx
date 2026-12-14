@@ -9,7 +9,7 @@ import "./AssignBeaconTable.css";
 Modal.setAppElement('#root');
 
 const AssignBeaconTable = memo(() => {
-    const { assignments, loading, error, setAssignments, page, setPage, total, pageSize } = useContext(AssignBeaconContext);
+    const { setEditing, assignments, loading, error, setAssignments, page, setPage, total, pageSize } = useContext(AssignBeaconContext);
     const [filters, setFilters] = useState({
         PersonaName: '',
         BeaconMac: '',
@@ -157,6 +157,7 @@ const AssignBeaconTable = memo(() => {
                                 <td>{formatLocalDateTime(assignment.Timestamp)}</td>
                                 <td>
                                     <div className='containerButton'>
+                                        {import.meta.env.VITE_STATIC_DEMO === 'true' && <button type="button" onClick={() => setEditing(assignment)}>Editar</button>}
                                         <img onClick={() => handleDelete(assignment.AsignacionID)} src='img/delete.png' alt="Eliminar" />
                                     </div>
                                 </td>

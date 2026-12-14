@@ -56,7 +56,7 @@ export function DemoPanel() {
     if (!status) return null;
     return <section className="demo-panel">
         <strong>Demostración con datos ficticios</strong>
-        <p>{status.source === 'browser' ? 'Simulación en este navegador. No conecta con equipos ni servidores reales. Los datos se reinician al recargar.' : 'Sin equipos ni base de datos reales.'} {status.source === 'browser' ? 'Puedes probar las asignaciones de beacons.' : 'Registros administrativos de solo lectura.'}</p>
+        <p>{status.source === 'browser' ? 'Simulación en este navegador. No conecta con equipos ni servidores reales. Los datos se reinician al recargar.' : 'Sin equipos ni base de datos reales.'} {status.source === 'browser' ? 'Puedes crear, editar y eliminar registros ficticios.' : 'Registros administrativos de solo lectura.'}</p>
         <button onClick={() => setRunning(current => !current)}>
             {running ? 'Pausar simulación' : 'Reanudar simulación'}
         </button>{' '}

@@ -15,7 +15,7 @@ export function installBrowserDemo() {
                 return new Response(XLSX.write(workbook, { type: 'array', bookType: 'xlsx' }), { headers: { 'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' } });
             }
             const result = store.request(path, method, typeof body === 'string' ? JSON.parse(body) : body);
-            if (method === 'POST' || method === 'DELETE') window.dispatchEvent(new Event('tracking:updated'));
+            if (method !== 'GET') window.dispatchEvent(new Event('tracking:updated'));
             return Response.json(result);
         } catch (error) { return Response.json({ error: error.message }, { status: 405 }); }
     }
@@ -24,7 +24,7 @@ export function installBrowserDemo() {
         return routes.test(url.pathname) ? respond(url.pathname + url.search, (options.method || 'GET').toUpperCase(), options.body) : originalFetch(input, options);
     };
     axios.defaults.adapter = async config => {
-        const response = await respond(config.url, (config.method || 'get').toUpperCase());
+        const response = await respond(config.url, (config.method || 'get').toUpperCase(), config.data);
         const result = { data: await response.json(), status: response.status, statusText: response.statusText, headers: {}, config };
         if (!response.ok) throw Object.assign(new Error(result.data.error), { response: result });
         return result;

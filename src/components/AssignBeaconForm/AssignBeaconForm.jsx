@@ -6,7 +6,7 @@ import Select from '../ResponsiveSelect';
 import { API_URL } from '../../config';
 
 const AssignBeaconForm = memo(() => {
-    const { assignments, setAssignments } = useContext(AssignBeaconContext);
+    const { assignments, setAssignments, editing, setEditing } = useContext(AssignBeaconContext);
     const [readOnly, setReadOnly] = useState(false);
     useEffect(() => {
         fetch('/demo/status').then(response => response.json()).then(status => { if (status.enabled && status.source !== 'browser') setReadOnly(true); }).catch(() => {});
@@ -22,7 +22,7 @@ const AssignBeaconForm = memo(() => {
         setLoading(true);
         setError('');
         try {
-            const response = await fetch(`/assignbeacon/unassigned`);
+            const response = await fetch(editing ? `/assignbeacon/unassigned?editing=${editing.AsignacionID}` : '/assignbeacon/unassigned');
             if (response.ok) {
                 const data = await response.json();
                 setPeople(data.people);
@@ -39,7 +39,11 @@ const AssignBeaconForm = memo(() => {
 
     useEffect(() => {
         fetchPeopleAndBeacons();
-    }, [assignments]);
+    }, [assignments, editing]);
+    useEffect(() => {
+        setSelectedPerson(editing ? { value: editing.PersonaID, label: editing.PersonaName } : null);
+        setSelectedBeacon(editing ? { value: editing.iBeaconID, label: editing.BeaconMac } : null);
+    }, [editing]);
 
     const handleSubmit = async (event) => {
         event.preventDefault();
@@ -51,7 +55,7 @@ const AssignBeaconForm = memo(() => {
         }
 
         // Verificar si el beacon ya está asignado
-        const beaconAlreadyAssigned = assignments.some(assignment => assignment.iBeaconID === selectedBeacon.value);
+        const beaconAlreadyAssigned = assignments.some(assignment => assignment.AsignacionID !== editing?.AsignacionID && assignment.iBeaconID === selectedBeacon.value);
         if (beaconAlreadyAssigned) {
             Swal.fire('Error', 'El beacon ya está asignado.', 'error');
             return;
@@ -60,7 +64,7 @@ const AssignBeaconForm = memo(() => {
         // Verificar si el MacAddress del beacon ya está asignado
         const macAddressAlreadyAssigned = assignments.some(assignment => {
             const beacon = beacons.find(b => b.iBeaconID === selectedBeacon.value);
-            return assignment.BeaconMac === beacon.MacAddress;
+            return assignment.AsignacionID !== editing?.AsignacionID && assignment.BeaconMac === beacon?.MacAddress;
         });
         if (macAddressAlreadyAssigned) {
             Swal.fire('Error', 'El beacon con esta dirección MAC ya está asignado.', 'error');
@@ -79,8 +83,8 @@ const AssignBeaconForm = memo(() => {
         setLoading(true);
         try {
             //console.log('Sending data to server:', postData);
-            const response = await fetch(`/assignbeacon`, {
-                method: 'POST',
+            const response = await fetch(editing ? `/assignbeacon/${editing.AsignacionID}` : '/assignbeacon', {
+                method: editing ? 'PUT' : 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(postData)
             });
@@ -99,7 +103,8 @@ const AssignBeaconForm = memo(() => {
                     PersonaName: `${persona.Nombre} ${persona.Apellido}`,
                     BeaconMac: beacon.MacAddress,
                     Timestamp: postData.Timestamp
-                }, ...prevAssignments]);
+                }, ...prevAssignments.filter(row => row.AsignacionID !== newAssignment.AsignacionID)]);
+                setEditing(null);
                 Swal.fire('Éxito', 'Beacon asignado correctamente', 'success');
                 setSelectedPerson(null);
                 setSelectedBeacon(null);
@@ -121,7 +126,7 @@ const AssignBeaconForm = memo(() => {
     // Filtrar beacons para eliminar duplicados por MacAddress y excluir los ya asignados
     const uniqueBeacons = beacons.filter((beacon, index, self) =>
         index === self.findIndex((b) => b.MacAddress === beacon.MacAddress) &&
-        !assignments.some(assignment => assignment.BeaconMac === beacon.MacAddress)
+        !assignments.some(assignment => assignment.AsignacionID !== editing?.AsignacionID && assignment.BeaconMac === beacon.MacAddress)
     );
 
     const personOptions = people.map(person => ({
@@ -164,7 +169,8 @@ const AssignBeaconForm = memo(() => {
                             isClearable
                         />
                     </div>
-                    <button type="submit" disabled={readOnly}>{readOnly ? 'Asignaciones de solo lectura' : 'Asignar beacon'}</button>
+                    <button type="submit" disabled={readOnly}>{readOnly ? 'Asignaciones de solo lectura' : editing ? 'Guardar cambios' : 'Asignar beacon'}</button>
+                    {editing && <button type="button" onClick={() => setEditing(null)}>Cancelar</button>}
                 </>
             )}
         </form>

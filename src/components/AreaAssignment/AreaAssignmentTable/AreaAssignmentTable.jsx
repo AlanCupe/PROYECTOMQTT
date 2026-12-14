@@ -140,6 +140,9 @@ export const AreaAssignmentTable = memo(() => {
                     onChange={(e) => setEditData({ ...editData, macGateway: e.target.value })}
                   >
                     <option value="">Seleccione un Gateway</option>
+                    {!availableGateways.some(gateway => gateway.MacAddress === item.macGateway) && (
+                      <option value={item.macGateway}>{item.macGateway}</option>
+                    )}
                     {availableGateways.map((gateway) => (
                       <option key={gateway.GatewayID} value={gateway.MacAddress}>
                         {gateway.MacAddress}

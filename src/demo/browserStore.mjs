@@ -2,22 +2,76 @@ export function createBrowserStore() {
     const names = ['Persona Demo Uno', 'Persona Demo Dos', 'Persona Demo Tres'];
     const areas = [{ AreaID: 1, Nombre: 'Almacen demo' }, { AreaID: 2, Nombre: 'Oficina demo' }];
     const gateways = areas.map(area => ({ GatewayID: area.AreaID, MacAddress: `DE000000000${area.AreaID}`, Simulation: true, isOnline: true, LastHeartbeat: new Date().toISOString(), Timestamp: new Date().toISOString(), GatewayFree: 100, GatewayLoad: 0 }));
+    const people = [];
+    const beacons = [];
+    const areaAssignments = [];
+    const resources = {
+        personas: { rows: people, key: 'PersonaID', required: 'Nombre' },
+        beacons: { rows: beacons, key: 'iBeaconID', required: 'MacAddress' },
+        arearegister: { rows: areas, key: 'AreaID', required: 'Nombre' },
+        gatewayregister: { rows: gateways, key: 'GatewayID', required: 'MacAddress' },
+        asignaciongatewaysareas: { rows: areaAssignments, key: 'id', required: 'macGateway' },
+    };
+    const nextIds = {};
+    const initialAreas = structuredClone(areas);
+    const initialGateways = structuredClone(gateways);
     let events = [];
     let assignments = [];
     let assignmentId = 1;
     let sequence = 0;
-    const positions = [1, 1, 1];
+    let tick = 0;
+    const positions = new Map();
     function add(person, gateway, type) {
-        events.push({ id: ++sequence, iBeaconID: person + 1, BeaconMacAddress: `C3000000000${person + 1}`, GatewayID: gateway, GatewayMacAddress: gateways[gateway - 1].MacAddress, Rssi: -55 - person * 5, Timestamp: new Date().toISOString(), TipoEvento: type, PersonaNombreApellido: assignments.find(row => row.iBeaconID === person + 1)?.PersonaName || 'Sin asignar' });
+        const device = beacons.find(row => row.iBeaconID === person + 1);
+        const receiver = gateways.find(row => row.GatewayID === gateway);
+        if (!device || !receiver) return;
+        events.push({ id: ++sequence, iBeaconID: person + 1, BeaconMacAddress: device.MacAddress, GatewayID: gateway, GatewayMacAddress: receiver.MacAddress, Rssi: -55 - person * 5, Timestamp: new Date().toISOString(), TipoEvento: type, PersonaNombreApellido: assignments.find(row => row.iBeaconID === person + 1)?.PersonaName || 'Sin asignar' });
     }
     function reset() {
-        sequence = 0; events = []; positions.fill(1);
+        areas.splice(0, areas.length, ...structuredClone(initialAreas));
+        gateways.splice(0, gateways.length, ...structuredClone(initialGateways));
+        people.splice(0, people.length, ...names.map((Nombre, i) => ({ PersonaID: i + 1, Nombre, Apellido: '', Dni: `DEMO-${i + 1}`, Cargo: 'Demostracion', Empresa: 'Empresa ficticia' })));
+        beacons.splice(0, beacons.length, ...names.map((_, i) => ({ iBeaconID: i + 1, MacAddress: `C3000000000${i + 1}`, Battery: 100 })));
+        areaAssignments.splice(0, areaAssignments.length, ...areas.map(area => ({ id: area.AreaID, GatewayID: area.AreaID, AreaID: area.AreaID, macGateway: gateways[area.AreaID - 1].MacAddress, areaTrabajo: area.Nombre, fechaAsignacion: gateways[area.AreaID - 1].Timestamp })));
+        for (const [name, { rows, key }] of Object.entries(resources)) nextIds[name] = rows.length + 1;
+        sequence = 0; tick = 0; events = []; positions.clear();
         assignmentId = 1;
         assignments = [{ AsignacionID: 1, PersonaID: 1, iBeaconID: 1, PersonaName: names[0], BeaconMac: 'C30000000001', Timestamp: new Date().toISOString() }];
-        names.forEach((name, person) => add(person, 1, 'Entrada'));
+        beacons.forEach(device => { positions.set(device.iBeaconID, 1); add(device.iBeaconID - 1, 1, 'Entrada'); });
     }
     reset();
     const status = () => ({ enabled: true, source: 'browser', processed: sequence, records: events.length });
+    function mutate(resource, id, method, body) {
+        const { rows, key, required } = resources[resource];
+        const index = rows.findIndex(row => row[key] === id);
+        if (method === 'DELETE') {
+            if (id !== undefined && index < 0) throw new Error('Registro inexistente');
+            const removed = id === undefined ? rows.splice(0) : rows.splice(index, 1);
+            const ids = new Set(removed.map(row => row[key]));
+            if (resource === 'personas' || resource === 'beacons') assignments = assignments.filter(row => !ids.has(row[key]));
+            if (resource === 'gatewayregister' || resource === 'arearegister') {
+                for (let i = areaAssignments.length - 1; i >= 0; i--) {
+                    if (ids.has(areaAssignments[i][key])) areaAssignments.splice(i, 1);
+                }
+            }
+            return { message: 'Registro eliminado' };
+        }
+        if (method !== 'POST' && method !== 'PUT') throw new Error('Operacion no disponible');
+        if (method === 'PUT' && index < 0) throw new Error('Registro inexistente');
+        const row = { ...rows[index], ...body, [key]: method === 'POST' ? nextIds[resource] : id };
+        if (resource === 'arearegister') row.Nombre = body.nombre ?? body.Nombre;
+        if (!String(row[required] ?? '').trim()) throw new Error('Completa los campos obligatorios');
+        if (resource === 'asignaciongatewaysareas') {
+            const gateway = gateways.find(item => item.MacAddress === row.macGateway);
+            const area = areas.find(item => item.Nombre === row.areaTrabajo);
+            if (!gateway || !area || rows.some(item => item.id !== row.id && item.GatewayID === gateway.GatewayID)) throw new Error('Selecciona un gateway disponible y un area valida');
+            Object.assign(row, { GatewayID: gateway.GatewayID, AreaID: area.AreaID, fechaAsignacion: row.fechaAsignacion || new Date().toISOString() });
+        }
+        if (resource === 'gatewayregister') Object.assign(row, { Simulation: true, isOnline: true, Timestamp: row.Timestamp || new Date().toISOString() });
+        if (method === 'POST') { rows.push(row); nextIds[resource]++; }
+        else rows[index] = row;
+        return row;
+    }
     function request(path, method = 'GET', body = {}) {
         const url = new URL(path, 'https://demo.invalid');
         const route = url.pathname;
@@ -25,45 +79,70 @@ export function createBrowserStore() {
         if (route === '/demo/reset' && method === 'POST') { reset(); return status(); }
         if (route === '/demo/step' && method === 'POST') {
             if (sequence >= 1000) throw new Error('Reinicia la demo para continuar');
-            const person = Math.floor((sequence - 3) / 2) % names.length;
-            if (positions[person]) { add(person, positions[person], 'Salida'); positions[person] = 0; }
-            else { const gateway = Math.floor((sequence - 3) / 6) % 2 + 1; add(person, gateway, 'Entrada'); positions[person] = gateway; }
+            if (!beacons.length || !gateways.length) return status();
+            const device = beacons[Math.floor(tick / 2) % beacons.length];
+            const previous = positions.get(device.iBeaconID);
+            if (previous && gateways.some(gateway => gateway.GatewayID === previous)) {
+                add(device.iBeaconID - 1, previous, 'Salida');
+                positions.delete(device.iBeaconID);
+            } else {
+                const gateway = gateways[Math.floor(tick / 6) % gateways.length];
+                add(device.iBeaconID - 1, gateway.GatewayID, 'Entrada');
+                positions.set(device.iBeaconID, gateway.GatewayID);
+            }
+            tick++;
             return status();
         }
-        if (route === '/assignbeacon' && method === 'POST') {
+        if ((route === '/assignbeacon' && method === 'POST') || (/^\/assignbeacon\/\d+$/.test(route) && method === 'PUT')) {
+            const editing = method === 'PUT' ? assignments.find(row => row.AsignacionID === Number(route.split('/').pop())) : null;
+            if (method === 'PUT' && !editing) throw new Error('Asignacion inexistente');
             const person = request('/personas').data.find(row => row.PersonaID === body.PersonaID);
             const beacon = request('/beacons').find(row => row.iBeaconID === body.iBeaconID);
-            if (!person || !beacon || assignments.some(row => row.PersonaID === person.PersonaID || row.iBeaconID === beacon.iBeaconID)) {
+            if (!person || !beacon || assignments.some(row => row !== editing && (row.PersonaID === person.PersonaID || row.iBeaconID === beacon.iBeaconID))) {
                 throw new Error('Selecciona una persona y un beacon disponibles');
             }
-            const row = { AsignacionID: ++assignmentId, PersonaID: person.PersonaID, iBeaconID: beacon.iBeaconID, PersonaName: person.Nombre, BeaconMac: beacon.MacAddress, Timestamp: new Date().toISOString() };
-            assignments.unshift(row);
+            const row = { AsignacionID: editing?.AsignacionID ?? ++assignmentId, PersonaID: person.PersonaID, iBeaconID: beacon.iBeaconID, PersonaName: [person.Nombre, person.Apellido].filter(Boolean).join(' '), BeaconMac: beacon.MacAddress, Timestamp: new Date().toISOString() };
+            if (editing) assignments[assignments.indexOf(editing)] = row;
+            else assignments.unshift(row);
             return row;
         }
         if (method === 'DELETE' && /^\/assignbeacon(?:\/\d+)?$/.test(route)) {
             assignments = route === '/assignbeacon' ? [] : assignments.filter(row => row.AsignacionID !== Number(route.split('/').pop()));
             return { message: 'Asignacion simulada eliminada' };
         }
-        if (method !== 'GET') throw new Error('Los registros administrativos son de solo lectura en la demo');
+        const [, resource, rawId, extra] = route.split('/');
+        if (method !== 'GET' && Object.hasOwn(resources, resource) && !extra && (!rawId || /^\d+$/.test(rawId))) {
+            return mutate(resource, rawId ? Number(rawId) : undefined, method, body);
+        }
+        if (method !== 'GET') throw new Error('Operacion no disponible en la demo');
         if (route === '/eventosbeacons/eventos2') {
             const latest = new Map();
             for (const event of events) latest.set(`${event.iBeaconID}:${event.GatewayID}`, event);
             return [...latest.values()];
         }
         if (route === '/eventosbeacons/eventos') return [...events];
-        if (route === '/eventosbeacons/eventos-beacons') return [...events].reverse().map(event => ({ macBeacon: event.BeaconMacAddress, ubicacion: areas[event.GatewayID - 1].Nombre, fechaHora: event.Timestamp, usuario: event.PersonaNombreApellido, tipoEvento: event.TipoEvento }));
+        if (route === '/eventosbeacons/eventos-beacons') return [...events].reverse().map(event => ({ macBeacon: event.BeaconMacAddress, ubicacion: areas.find(area => area.AreaID === areaAssignments.find(row => row.GatewayID === event.GatewayID)?.AreaID)?.Nombre || event.GatewayMacAddress, fechaHora: event.Timestamp, usuario: event.PersonaNombreApellido, tipoEvento: event.TipoEvento }));
         if (route === '/gatewayregister' || route === '/gateways') return gateways;
         if (route === '/arearegister' || route === '/areas') return areas;
-        if (route === '/asignaciongatewaysareas') return areas.map(area => ({ AsignacionID: area.AreaID, GatewayID: area.AreaID, AreaID: area.AreaID, macGateway: gateways[area.AreaID - 1].MacAddress, areaTrabajo: area.Nombre, fechaAsignacion: gateways[area.AreaID - 1].Timestamp }));
-        if (route === '/unassigned') return [];
-        if (route === '/personas') return { data: names.map((name, person) => ({ PersonaID: person + 1, Nombre: name, Apellido: '', Dni: `DEMO-${person + 1}`, Cargo: 'Demostracion', Empresa: 'Empresa ficticia' })), total: 3, totalPages: 1, page: 1 };
-        if (route === '/beacons') return names.map((name, person) => ({ iBeaconID: person + 1, MacAddress: `C3000000000${person + 1}`, Battery: 100 }));
-        if (route === '/assignbeacon/unassigned') return {
-            people: request('/personas').data.filter(person => !assignments.some(row => row.PersonaID === person.PersonaID)),
-            beacons: request('/beacons').filter(beacon => !assignments.some(row => row.iBeaconID === beacon.iBeaconID)),
+        if (route === '/asignaciongatewaysareas') return areaAssignments.map(row => ({
+            ...row, macGateway: gateways.find(item => item.GatewayID === row.GatewayID).MacAddress,
+            areaTrabajo: areas.find(item => item.AreaID === row.AreaID).Nombre,
+        }));
+        if (route === '/unassigned') return gateways.filter(gateway => !areaAssignments.some(row => row.GatewayID === gateway.GatewayID));
+        if (route === '/personas') return { data: [...people], total: people.length, totalPages: 1, page: 1 };
+        if (route === '/beacons') return [...beacons];
+        if (route === '/assignbeacon/unassigned') {
+            const excludedId = Number(url.searchParams.get('editing'));
+            return {
+            people: request('/personas').data.filter(person => !assignments.some(row => row.AsignacionID !== excludedId && row.PersonaID === person.PersonaID)),
+            beacons: request('/beacons').filter(beacon => !assignments.some(row => row.AsignacionID !== excludedId && row.iBeaconID === beacon.iBeaconID)),
         };
+        }
         if (route === '/assignbeacon') return {
-            data: [...assignments], total: assignments.length,
+            data: assignments.map(row => ({ ...row,
+                PersonaName: people.filter(person => person.PersonaID === row.PersonaID).map(person => [person.Nombre, person.Apellido].filter(Boolean).join(' '))[0],
+                BeaconMac: beacons.find(beacon => beacon.iBeaconID === row.iBeaconID).MacAddress,
+            })), total: assignments.length,
         };
         if (route === '/historial1' || route === '/historial1/archivo') {
             const rows = [...events].reverse().map(event => ({ ...event, PersonaName: event.PersonaNombreApellido, BeaconMac: event.BeaconMacAddress, fechaAsignacion: event.Timestamp, fechaBaja: event.TipoEvento === 'Salida' ? event.Timestamp : null }));

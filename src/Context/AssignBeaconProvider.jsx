@@ -3,6 +3,7 @@ import { API_URL } from '../config';
 export const AssignBeaconContext = createContext();
 
 const AssignBeaconProvider = ({ children }) => {
+    const [editing, setEditing] = useState(null);
     const [assignments, setAssignments] = useState([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
@@ -34,7 +35,7 @@ const AssignBeaconProvider = ({ children }) => {
     }, [page, pageSize]);
 
     return (
-        <AssignBeaconContext.Provider value={{ assignments, loading, error, setAssignments, page, setPage, total, pageSize }}>
+        <AssignBeaconContext.Provider value={{ editing, setEditing, assignments, loading, error, setAssignments, page, setPage, total, pageSize }}>
             {children}
         </AssignBeaconContext.Provider>
     );
