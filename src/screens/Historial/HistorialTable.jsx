@@ -1,4 +1,4 @@
-import React, { useContext, useState, useMemo, memo } from 'react';
+import React, { useContext, useState, useMemo, memo, useEffect } from 'react';
 import { HistorialContext } from '../../Context/HistorialProvider';
 import Select from '../../components/ResponsiveSelect';
 import * as XLSX from 'xlsx';
@@ -13,7 +13,7 @@ const HistorialTable = memo(() => {
     const [currentPage, setCurrentPage] = useState(1);
     const [itemsPerPage, setItemsPerPage] = useState(20);
 
-    const totalPages = Math.ceil(historial.length / itemsPerPage);
+    const totalPages = Math.max(1, Math.ceil(historial.length / itemsPerPage));
 
     const handleFilterChange = (event, setFilterFunc) => {
         setFilterFunc(event.target.value);
@@ -70,6 +70,14 @@ const HistorialTable = memo(() => {
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`;
     };
 
+    const nameOptions = useMemo(() => [...new Set(historial.map(item => item.PersonaName).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b, 'es'))
+        .map(value => ({ label: value, value })), [historial]);
+    const beaconOptions = useMemo(() => [...new Set(historial.map(item => item.BeaconMac).filter(Boolean))]
+        .sort().map(value => ({ label: value, value })), [historial]);
+
+    useEffect(() => { setCurrentPage(1); }, [filter, beaconFilter, fechaAsignacionFilter, fechaBajaFilter]);
+
     if (loading) return <p>Cargando historial...</p>;
     if (error) return <p>Error cargando historial: {error}</p>;
 
@@ -81,7 +89,7 @@ const HistorialTable = memo(() => {
                 placeholder="Filtrar por nombre..."
                 value={filter ? { label: filter, value: filter } : null}
                 onChange={e => handleFilterChange({ target: { value: e ? e.value : '' }}, setFilter)}
-                options={historial.map(item => ({ label: item.PersonaName, value: item.PersonaName }))}
+                options={nameOptions}
                 isClearable
                 className='selecth'
             />
@@ -89,7 +97,7 @@ const HistorialTable = memo(() => {
                 placeholder="Filtrar por beacon..."
                 value={beaconFilter ? { label: beaconFilter, value: beaconFilter } : null}
                 onChange={e => handleFilterChange({ target: { value: e ? e.value : '' }}, setBeaconFilter)}
-                options={historial.map(item => ({ label: item.BeaconMac, value: item.BeaconMac }))}
+                options={beaconOptions}
                 isClearable
                 className='selecth'
             />
