@@ -1,6 +1,6 @@
 export function createBrowserStore() {
-    const names = ['Persona Demo Uno', 'Persona Demo Dos', 'Persona Demo Tres'];
-    const areas = [{ AreaID: 1, Nombre: 'Almacen demo' }, { AreaID: 2, Nombre: 'Oficina demo' }];
+    const names = ['Carlos Mendoza', 'Luis Quispe', 'Jorge Salazar', 'Miguel Torres', 'Ana Rojas', 'Rosa Huaman', 'Pedro Castillo'];
+    const areas = ['Voladura', 'Taller', 'Chancado', 'Almacen', 'Planta concentradora', 'Bocamina', 'Sala de control', 'Servicios auxiliares'].map((Nombre, index) => ({ AreaID: index + 1, Nombre }));
     const gateways = areas.map(area => ({ GatewayID: area.AreaID, MacAddress: `DE000000000${area.AreaID}`, Simulation: true, isOnline: true, LastHeartbeat: new Date().toISOString(), Timestamp: new Date().toISOString(), GatewayFree: 100, GatewayLoad: 0 }));
     const people = [];
     const beacons = [];
@@ -30,14 +30,17 @@ export function createBrowserStore() {
     function reset() {
         areas.splice(0, areas.length, ...structuredClone(initialAreas));
         gateways.splice(0, gateways.length, ...structuredClone(initialGateways));
-        people.splice(0, people.length, ...names.map((Nombre, i) => ({ PersonaID: i + 1, Nombre, Apellido: '', Dni: `DEMO-${i + 1}`, Cargo: 'Demostracion', Empresa: 'Empresa ficticia' })));
+        people.splice(0, people.length, ...names.map((name, i) => ({ PersonaID: i + 1, Nombre: name.split(' ')[0], Apellido: name.split(' ').slice(1).join(' '), Dni: `SIM-${String(i + 1).padStart(4, '0')}`, Cargo: ['Operador de voladura', 'Mecanico', 'Operador de chancado', 'Almacenero', 'Operadora de planta', 'Supervisora de guardia', 'Electricista'][i], Empresa: 'Operaciones Mineras Andinas' })));
         beacons.splice(0, beacons.length, ...names.map((_, i) => ({ iBeaconID: i + 1, MacAddress: `C3000000000${i + 1}`, Battery: 100 })));
         areaAssignments.splice(0, areaAssignments.length, ...areas.map(area => ({ id: area.AreaID, GatewayID: area.AreaID, AreaID: area.AreaID, macGateway: gateways[area.AreaID - 1].MacAddress, areaTrabajo: area.Nombre, fechaAsignacion: gateways[area.AreaID - 1].Timestamp })));
         for (const [name, { rows, key }] of Object.entries(resources)) nextIds[name] = rows.length + 1;
         sequence = 0; tick = 0; events = []; positions.clear();
-        assignmentId = 1;
-        assignments = [{ AsignacionID: 1, PersonaID: 1, iBeaconID: 1, PersonaName: names[0], BeaconMac: 'C30000000001', Timestamp: new Date().toISOString() }];
-        beacons.forEach(device => { positions.set(device.iBeaconID, 1); add(device.iBeaconID - 1, 1, 'Entrada'); });
+        assignmentId = 6;
+        assignments = names.slice(0, 6).map((PersonaName, index) => ({
+            AsignacionID: index + 1, PersonaID: index + 1, iBeaconID: index + 1,
+            PersonaName, BeaconMac: beacons[index].MacAddress, Timestamp: new Date().toISOString(),
+        }));
+        beacons.forEach(device => { const gatewayId = (device.iBeaconID - 1) % gateways.length + 1; positions.set(device.iBeaconID, gatewayId); add(device.iBeaconID - 1, gatewayId, 'Entrada'); });
     }
     reset();
     const status = () => ({ enabled: true, source: 'browser', processed: sequence, records: events.length });
