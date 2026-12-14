@@ -1,3 +1,4 @@
+import { HashRouter } from 'react-router-dom';
 import React, { useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { PanelControl } from '../screens/PanelControl/PanelControl'
@@ -17,11 +18,13 @@ import Historial from '../screens/Historial/Historial';
 
 
 
+const AppRouter = import.meta.env.VITE_STATIC_DEMO === 'true' ? HashRouter : BrowserRouter;
+
 export const Router = () => {
     const [isSidebarOpen, setSidebarOpen] = useState(true);
 
     return (
-        <BrowserRouter>
+        <AppRouter>
             <UserProvider>
             <Sidebar isOpen={isSidebarOpen} toggle={() => setSidebarOpen(!isSidebarOpen)}/>
             <div className='main' style={{ marginLeft: isSidebarOpen ? '180px' : '80px' }}>
@@ -44,6 +47,6 @@ export const Router = () => {
             <Footer/>
            </UserProvider>
            
-        </BrowserRouter>
+        </AppRouter>
     );
 };

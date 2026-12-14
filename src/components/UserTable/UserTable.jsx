@@ -251,7 +251,7 @@ const UsersTable = memo(() => {
                 <h2 className="tituloTabla">PERSONAL REGISTRADO</h2>
             </div>
             <div className="filters">
-                <button className='btn-filter flex' onClick={fetchReportData}><img src='/img/filtrar.png' alt='filtro' width={"10px"}/> Filtrar y Descargar</button>
+                <button className='btn-filter flex' onClick={fetchReportData}><img src='img/filtrar.png' alt='filtro' width={"10px"}/> Filtrar y Descargar</button>
                 <button className='btnDelete' onClick={handleDeleteAll}>❌ Eliminar Todo</button>
             </div>
             <table className="tabla">
@@ -277,8 +277,8 @@ const UsersTable = memo(() => {
                                     <td><input type="text" required value={editFormData.Empresa} name="Empresa" onChange={handleEditFormChange} /></td>
                                     <td>
                                         <div className='containerButton'>
-                                            <img onClick={() => handleSaveClick(user.PersonaID)} src='/img/save.png' alt="Guardar" />
-                                            <img onClick={handleCancelClick} src='/img/cancelled.png' alt="Cancelar" />
+                                            <img onClick={() => handleSaveClick(user.PersonaID)} src='img/save.png' alt="Guardar" />
+                                            <img onClick={handleCancelClick} src='img/cancelled.png' alt="Cancelar" />
                                         </div>
                                     </td>
                                 </>
@@ -291,8 +291,8 @@ const UsersTable = memo(() => {
                                     <td>{user.Empresa}</td>
                                     <td>
                                         <div className='containerButton'>
-                                            <img onClick={() => handleEditClick(user)} src='/img/edit.png' alt="Editar" />
-                                            <img onClick={() => handleDelete(user.PersonaID)} src='/img/delete.png' alt="Eliminar" />
+                                            <img onClick={() => handleEditClick(user)} src='img/edit.png' alt="Editar" />
+                                            <img onClick={() => handleDelete(user.PersonaID)} src='img/delete.png' alt="Eliminar" />
                                         </div>
                                     </td>
                                 </>

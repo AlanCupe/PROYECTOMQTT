@@ -159,8 +159,8 @@ export const BeaconsTable = memo(() => {
                                     <td><input type="text" name="MacAddress" value={editFormData.MacAddress} onChange={handleEditFormChange} /></td>
                                     <td>
                                         <div className='containerButton'>
-                                            <img onClick={() => handleSaveClick(beacon.iBeaconID)} src='/img/save.png' alt="Guardar" />
-                                            <img onClick={handleCancelClick} src='/img/cancelled.png' alt="Cancelar" />
+                                            <img onClick={() => handleSaveClick(beacon.iBeaconID)} src='img/save.png' alt="Guardar" />
+                                            <img onClick={handleCancelClick} src='img/cancelled.png' alt="Cancelar" />
                                         </div>
                                     </td>
                                 </>
@@ -171,12 +171,12 @@ export const BeaconsTable = memo(() => {
                                         <div className='containerButton'>
                                             <img
                                                 onClick={() => handleEditClick(beacon)}
-                                                src='/img/edit.png'
+                                                src='img/edit.png'
                                                 alt="Editar"
                                             />
                                             <img
                                                 onClick={() => handleDelete(beacon.iBeaconID)}
-                                                src='/img/delete.png'
+                                                src='img/delete.png'
                                                 alt="Eliminar"
                                             />
                                         </div>

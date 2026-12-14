@@ -164,12 +164,12 @@ export const Dashboard = memo(() => {
     
       
         <div className='countsContainer'>
-        <EventCountCard count={filteredData.length}  urlImg="/img/totalTrabajadores.png" description="Total de Personas" className="firtsCountCard"/>
+        <EventCountCard count={filteredData.length}  urlImg="img/totalTrabajadores.png" description="Total de Personas" className="firtsCountCard"/>
             {chartDataPorArea.map((areaData,indice) => (
                 <EventCountCard
                     key={`${areaData.area}${indice}`}
                     count={areaData.entrada + areaData.salida}
-                    urlImg="/img/trabajadores.png"
+                    urlImg="img/trabajadores.png"
 
                     description={`Personas en:`}
                     area={areaData.area}
@@ -206,17 +206,17 @@ export const Dashboard = memo(() => {
                             <div className='containerInfoTable'>
                                 <div className='containerImgTable'></div>
                                 <h2 className='flexRow containerData'>
-                                    <img className='imgRouter' src="/img/gateway.png" alt="gateway" />
+                                    <img className='imgRouter' src="img/gateway.png" alt="gateway" />
                                     <span>{gateway.areaNombre.toUpperCase()}</span>
                                     <span>{gateway.isOnline ? <div className='containerLet'><div className='letEnable'></div></div> : <div className='containerLet'><div className='letDisable'></div></div>}</span>
                                 </h2>
                                 <h3>{gateway.MacAddress.toUpperCase()}</h3>
                                 <p className='flexRow imgP'>
-                                    <img src="/img/user.png" alt="usuarioDetectados" />
+                                    <img src="img/user.png" alt="usuarioDetectados" />
                                     <span>Total : {gatewayEvents.length}</span>
                                 </p>
                                 {/* <p className='flexRow imgP'>
-                                    <img src="/img/user.png" alt="usuarioDetectados" />
+                                    <img src="img/user.png" alt="usuarioDetectados" />
                                     <span>Personal: {totalEntradaEvents}</span>
                                 </p> */}
                               

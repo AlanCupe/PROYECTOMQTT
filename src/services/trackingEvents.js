@@ -15,6 +15,10 @@ function connect() {
     };
 }
 export function subscribeTracking(listener) {
+    if (import.meta.env.VITE_STATIC_DEMO === 'true') {
+        window.addEventListener('tracking:updated', listener);
+        return () => window.removeEventListener('tracking:updated', listener);
+    }
     listeners.add(listener);
     if (!socket) connect();
     return () => {

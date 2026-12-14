@@ -12,7 +12,8 @@
     "start": "nodemon server.js",
     "electron-pack": "electron-builder",
     "test": "node --test tests/*.test.cjs",
-    "demo": "node demo/server.cjs"
+    "demo": "node demo/server.cjs",
+    "build:pages": "node scripts/build-pages.cjs"
   },
   "dependencies": {
     "@mui/icons-material": "^5.15.16",
