@@ -83,7 +83,13 @@ function createDemo() {
         PersonaID: i + 1, Nombre: name, Apellido: '', Cargo: 'Demostracion', Empresa: 'Empresa ficticia', Dni: `DEMO-${i + 1}`,
     })), total: 3, page: 1, totalPages: 1 }));
     app.get('/beacons', (req, res) => res.json(people.map((name, i) => ({ iBeaconID: i + 1, MacAddress: `C3000000000${i + 1}`, Battery: 100 }))));
-    app.get('/assignbeacon', (req, res) => res.json({ data: [], total: 0 }));
+    app.get('/assignbeacon/unassigned', (req, res) => res.json({
+        people: people.slice(1).map((Nombre, index) => ({ PersonaID: index + 2, Nombre, Apellido: '' })),
+        beacons: people.slice(1).map((name, index) => ({ iBeaconID: index + 2, MacAddress: `C3000000000${index + 2}` })),
+    }));
+    app.get('/assignbeacon', (req, res) => res.json({
+        data: [{ AsignacionID: 1, iBeaconID: 1, PersonaName: people[0], BeaconMac: 'C30000000001', Timestamp: events[0]?.Timestamp }], total: 1,
+    }));
     app.get('/historial1', (req, res) => {
         const page = Math.max(1, Number(req.query.page) || 1);
         const pageSize = Math.min(100, Math.max(1, Number(req.query.pageSize) || 10));

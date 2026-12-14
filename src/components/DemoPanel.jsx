@@ -33,7 +33,7 @@ export function DemoPanel() {
     };
     return <section className="demo-panel">
         <strong>Demostracion con datos ficticios</strong>
-        <p>{status.source === 'browser' ? 'Simulacion en este navegador. No conecta con equipos ni servidores reales. Los datos se reinician al recargar.' : 'Sin equipos ni base de datos reales.'} Registros administrativos de solo lectura.</p>
+        <p>{status.source === 'browser' ? 'Simulacion en este navegador. No conecta con equipos ni servidores reales. Los datos se reinician al recargar.' : 'Sin equipos ni base de datos reales.'} {status.source === 'browser' ? 'Puedes probar las asignaciones de beacons.' : 'Registros administrativos de solo lectura.'}</p>
         <button disabled={busy} onClick={() => simulate('step')}>Simular deteccion</button>{' '}
         <button disabled={busy} onClick={() => simulate('reset')}>Reiniciar demo</button>
         <span style={{ marginLeft: 16 }}>{status.source === 'browser' ? 'Eventos simulados' : 'Eventos procesados una vez en el servidor'}: {status.processed}</span>

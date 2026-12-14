@@ -7,6 +7,10 @@ import { API_URL } from '../../config';
 
 const AssignBeaconForm = memo(() => {
     const { assignments, setAssignments } = useContext(AssignBeaconContext);
+    const [readOnly, setReadOnly] = useState(false);
+    useEffect(() => {
+        fetch('/demo/status').then(response => response.json()).then(status => { if (status.enabled && status.source !== 'browser') setReadOnly(true); }).catch(() => {});
+    }, []);
     const [people, setPeople] = useState([]);
     const [beacons, setBeacons] = useState([]);
     const [selectedPerson, setSelectedPerson] = useState(null);
@@ -28,7 +32,7 @@ const AssignBeaconForm = memo(() => {
             }
         } catch (error) {
             console.error('Error fetching data:', error);
-            setError('Failed to fetch data from server.');
+            setError('No se pudieron cargar las personas y los beacons disponibles.');
         }
         setLoading(false);
     };
@@ -39,6 +43,7 @@ const AssignBeaconForm = memo(() => {
 
     const handleSubmit = async (event) => {
         event.preventDefault();
+        if (readOnly) return;
     
         if (!selectedPerson || !selectedBeacon) {
             Swal.fire('Error', 'Persona o Beacon no seleccionado.', 'error');
@@ -157,7 +162,7 @@ const AssignBeaconForm = memo(() => {
                             isClearable
                         />
                     </div>
-                    <button type="submit">Asignar Beacon</button>
+                    <button type="submit" disabled={readOnly}>{readOnly ? 'Asignaciones de solo lectura' : 'Asignar beacon'}</button>
                 </>
             )}
         </form>

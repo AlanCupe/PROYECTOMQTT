@@ -6,6 +6,9 @@ test('La demo publica simula eventos, consulta historial y reinicia sin red', as
     const { createBrowserStore } = await import(pathToFileURL(path.resolve(__dirname, '../src/demo/browserStore.mjs')));
     const store = createBrowserStore();
     assert.equal(store.request('/demo/status').records, 3);
+    assert.equal(store.request('/assignbeacon/unassigned').people.length, 2);
+    assert.equal(store.request('/assignbeacon/unassigned').beacons.length, 2);
+    assert.equal(store.request('/assignbeacon').total, 1);
     store.request('/demo/step', 'POST');
     assert.equal(store.request('/demo/status').records, 4);
     assert.equal(store.request('/historial1').total, 4);

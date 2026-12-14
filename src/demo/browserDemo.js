@@ -5,7 +5,7 @@ export function installBrowserDemo() {
     const store = createBrowserStore();
     const originalFetch = window.fetch.bind(window);
     const routes = /^\/(demo|eventosbeacons|gatewayregister|gateways|arearegister|areas|asignaciongatewaysareas|unassigned|personas|beacons|assignbeacon|historial1|report)(\/|$)/;
-    async function respond(path, method) {
+    async function respond(path, method, body) {
         try {
             if (path === '/historial1/eventosexcel') {
                 const XLSX = await import('xlsx');
@@ -14,14 +14,14 @@ export function installBrowserDemo() {
                 XLSX.utils.book_append_sheet(workbook, sheet, 'Eventos demo');
                 return new Response(XLSX.write(workbook, { type: 'array', bookType: 'xlsx' }), { headers: { 'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' } });
             }
-            const result = store.request(path, method);
-            if (method === 'POST') window.dispatchEvent(new Event('tracking:updated'));
+            const result = store.request(path, method, typeof body === 'string' ? JSON.parse(body) : body);
+            if (method === 'POST' || method === 'DELETE') window.dispatchEvent(new Event('tracking:updated'));
             return Response.json(result);
         } catch (error) { return Response.json({ error: error.message }, { status: 405 }); }
     }
     window.fetch = (input, options = {}) => {
         const url = new URL(typeof input === 'string' ? input : input.url, location.href);
-        return routes.test(url.pathname) ? respond(url.pathname + url.search, (options.method || 'GET').toUpperCase()) : originalFetch(input, options);
+        return routes.test(url.pathname) ? respond(url.pathname + url.search, (options.method || 'GET').toUpperCase(), options.body) : originalFetch(input, options);
     };
     axios.defaults.adapter = async config => {
         const response = await respond(config.url, (config.method || 'get').toUpperCase());
