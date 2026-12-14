@@ -10,7 +10,9 @@
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
     "start": "nodemon server.js",
-    "electron-pack": "electron-builder"
+    "electron-pack": "electron-builder",
+    "test": "node --test tests/*.test.cjs",
+    "demo": "node demo/server.cjs"
   },
   "dependencies": {
     "@mui/icons-material": "^5.15.16",
@@ -30,7 +32,6 @@
     "react-apexcharts": "^1.4.1",
     "react-datepicker": "^6.9.0",
     "react-dom": "^18.2.0",
-    "react-export-excel": "^0.5.3",
     "react-modal": "^3.16.1",
     "react-router": "^6.23.0",
     "react-router-dom": "^6.23.1",
@@ -38,7 +39,8 @@
     "react-select-2": "^2.0.11",
     "select2": "^4.1.0-rc.0",
     "sweetalert2": "^11.10.8",
-    "xlsx": "^0.18.5"
+    "xlsx": "^0.18.5",
+    "ws": "^8.18.0"
   },
   "devDependencies": {
     "@types/react": "^18.2.66",

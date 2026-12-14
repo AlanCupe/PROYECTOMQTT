@@ -9,7 +9,11 @@ export default defineConfig({
   plugins: [react()],
   server: {
     host: '0.0.0.0'||process.env.VITE_HOST || 'localhost',
-    port:  5173 || parseInt(process.env.VITE_PORT) ,
+    port: 5173,
+    proxy: Object.fromEntries(
+      ['/ws/tracking', '/mqtt', '/personas', '/beacons', '/assignbeacon', '/arearegister', '/areas', '/gatewayregister', '/asignaciongatewaysareas', '/unassigned', '/gateways', '/eventosbeacons', '/report', '/historial1']
+        .map(route => [route, { target: 'http://localhost:3000', ws: route === '/ws/tracking' }])
+    ),
   },
 });
 

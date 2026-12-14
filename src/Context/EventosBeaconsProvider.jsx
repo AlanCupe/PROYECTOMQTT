@@ -1,3 +1,4 @@
+import { subscribeTracking, coalesceRefresh } from '../services/trackingEvents';
 import React, { createContext, useState, useEffect } from 'react';
 import { API_URL } from '../config';
 
@@ -20,10 +21,11 @@ export const EventosBeaconsProvider = ({ children }) => {
     };
 
     useEffect(() => {
-        fetchEventosBeacons();
-        const interval = setInterval(fetchEventosBeacons, 500); // Actualiza cada 500 m. segundos
+        const refresh = coalesceRefresh(fetchEventosBeacons);
+        refresh();
+        const unsubscribe = subscribeTracking(refresh);
 
-        return () => clearInterval(interval); // Limpia el intervalo cuando el componente se desmonta
+        return () => { refresh.dispose(); unsubscribe(); }; // Limpia el intervalo cuando el componente se desmonta
     }, []);
 
     return (
