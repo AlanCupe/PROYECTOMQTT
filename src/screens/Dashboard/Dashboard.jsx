@@ -220,28 +220,7 @@ export const Dashboard = memo(() => {
                               
                             </div>
                             <div className='table-container'>
-                                {gatewayEvents.length > 0 ? (
-                                    <ProjectTable data={gatewayEvents} />
-                                ) : (
-                                    <div>
-                                        <div className="table-scroll" role="region" aria-label="Tabla de datos" tabIndex={0}><table className='project-table'>
-                                            <thead>
-                                                <tr>
-                                                    <th>Beacon</th>
-                                                    <th>Tipo de Evento</th>
-                                                    <th>RSSI</th>
-                                                    <th>Timestamp</th>
-                                                    <th>Nombre y Apellido</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <tr>
-                                                    <td colSpan="5">No hay eventos recientes</td>
-                                                </tr>
-                                            </tbody>
-                                        </table></div>
-                                    </div>
-                                )}
+                                <ProjectTable data={gatewayEvents} />
                             </div>
                         </div>
                     );
