@@ -37,7 +37,7 @@ export const AreaTable = memo(() => {
       <tbody>
         {areas.map((area) => (
           <tr key={area.AreaID}>
-            <td>
+            <td data-label="Nombre">
               {editArea && editArea.AreaID === area.AreaID ? (
                 <input
                   value={newAreaName}
@@ -47,7 +47,7 @@ export const AreaTable = memo(() => {
                 area.Nombre
               )}
             </td>
-            <td>
+            <td data-label="Acciones">
               {editArea && editArea.AreaID === area.AreaID ? (
                 <>
                

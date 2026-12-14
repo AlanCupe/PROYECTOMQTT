@@ -129,3 +129,20 @@ form { min-width: 0; max-width: 100%; }
  .main .container-panelControl .assign-beacon-form { grid-template-columns: minmax(0,1fr); }
  .main .container-panelControl .assign-beacon-form button[type=submit] { justify-self: start; }
 }
+
+
+/* Las tablas se adaptan al ancho de su contenedor. */
+.main .table-scroll, .table-scroll { overflow: visible; max-height: none; container-type: inline-size; }
+.main .table-scroll > table, .table-scroll > table { min-width: 0; width: 100%; table-layout: fixed; }
+.table-scroll :is(th,td) { white-space: normal; overflow-wrap: anywhere; word-break: normal; }
+.table-scroll td :is(input,select) { width: 100%; min-width: 0; }
+@container (max-width: 720px) {
+ .table-scroll > table { display: block; table-layout: auto; }
+ .table-scroll thead { position: absolute; width: 1px; height: 1px; padding: 0; clip-path: inset(50%); overflow: hidden; }
+ .table-scroll tbody { display: block; width: 100%; }
+ .table-scroll tbody tr { display: block; padding: 12px; border-bottom: 1px solid #dce5ef; }
+ .main .table-scroll tbody td { display: grid; grid-template-columns: minmax(85px, .8fr) minmax(0, 1.2fr); gap: 12px; align-items: center; text-align: left; padding: 8px 0; border: 0; width: 100%; min-width: 0; }
+ .table-scroll td[data-label]::before { content: attr(data-label); font-weight: 650; color: #455b74; font-size: .8rem; }
+ .main .table-scroll td[colspan] { display: block; }
+ .table-scroll td img { max-width: 32px; }
+}

@@ -56,14 +56,14 @@ export const GatewayTable = memo(() => {
       <tbody>
         {gateways.map((gateway,index) => (
           <tr key={gateway.GatewayID || index}>
-            <td>
+            <td data-label="MAC Address">
               {editGateway && editGateway.GatewayID === gateway.GatewayID ? (
                 <input value={newMacAddress} onChange={e => setNewMacAddress(e.target.value)} />
               ) : (
                 gateway.MacAddress
               )}
             </td>
-            <td>
+            <td data-label="Timestamp">
               {editGateway && editGateway.GatewayID === gateway.GatewayID ? (
                 <input
                   type="text"
@@ -74,7 +74,7 @@ export const GatewayTable = memo(() => {
                 formatDate(gateway.Timestamp)
               )}
             </td>
-            <td>
+            <td data-label="Acciones">
               {editGateway && editGateway.Timestamp === gateway.Timestamp ? (
                 <div className='containerButton'>
                   <img onClick={handleSave} src='img/save.png' alt="Save" />

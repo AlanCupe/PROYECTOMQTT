@@ -23,11 +23,11 @@ const ProjectTable = memo(({ data }) => {
             <tbody>
                 {data.map((evento, indice) => (
                     <tr key={`${evento.iBeaconID} ${indice}`}>
-                          <td>{evento.PersonaNombreApellido ? `${evento.PersonaNombreApellido}` : "No asignado"}</td>
-                        <td>{evento.BeaconMacAddress}</td>
-                        <td>{evento.TipoEvento =="Entrada"?<img className='inputIcon' src='img/input.png'/> : <img className='outputIcon' src='img/output.png'/>}</td>
-                        <td>{evento.Rssi}</td>
-                        <td>{new Date(evento.Timestamp).toLocaleString()}</td>
+                          <td data-label="NOMBRES Y APELLIDOS">{evento.PersonaNombreApellido ? `${evento.PersonaNombreApellido}` : "No asignado"}</td>
+                        <td data-label="BEACON">{evento.BeaconMacAddress}</td>
+                        <td data-label="TIPO DE EVENTO">{evento.TipoEvento =="Entrada"?<img className='inputIcon' src='img/input.png'/> : <img className='outputIcon' src='img/output.png'/>}</td>
+                        <td data-label="RSSI">{evento.Rssi}</td>
+                        <td data-label="FECHA Y HORA">{new Date(evento.Timestamp).toLocaleString()}</td>
                       
                     </tr>
                 ))}

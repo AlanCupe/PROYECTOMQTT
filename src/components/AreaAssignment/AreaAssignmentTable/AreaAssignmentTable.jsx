@@ -111,9 +111,9 @@ export const AreaAssignmentTable = memo(() => {
             <tbody>
               {filteredData.map((item) => (
                 <tr key={item.id}>
-                  <td>{item.macGateway}</td>
-                  <td>{item.areaTrabajo}</td>
-                  <td>{formatLocalDateTime(item.fechaAsignacion)}</td>
+                  <td data-label="MAC Gateway">{item.macGateway}</td>
+                  <td data-label="Área de Trabajo">{item.areaTrabajo}</td>
+                  <td data-label="Fecha de Asignación">{formatLocalDateTime(item.fechaAsignacion)}</td>
                 </tr>
               ))}
             </tbody>
@@ -133,7 +133,7 @@ export const AreaAssignmentTable = memo(() => {
         <tbody>
           {assignments.map((item) => (
             <tr key={item.id}>
-              <td>
+              <td data-label="MAC Gateway">
                 {editData && editData.id === item.id ? (
                   <select
                     value={editData.macGateway}
@@ -153,7 +153,7 @@ export const AreaAssignmentTable = memo(() => {
                   item.macGateway
                 )}
               </td>
-              <td>
+              <td data-label="Área de Trabajo">
                 {editData && editData.id === item.id ? (
                   <select
                     value={editData.areaTrabajo}
@@ -170,8 +170,8 @@ export const AreaAssignmentTable = memo(() => {
                   item.areaTrabajo
                 )}
               </td>
-              <td>{formatLocalDateTime(item.fechaAsignacion)}</td>
-              <td>
+              <td data-label="Fecha de Asignación">{formatLocalDateTime(item.fechaAsignacion)}</td>
+              <td data-label="Acciones">
                 {editData && editData.id === item.id ? (
                   <div className='containerButton'>
                     <img onClick={handleSave} src='img/save.png' alt="Guardar" />

@@ -156,8 +156,8 @@ export const BeaconsTable = memo(() => {
                         <tr key={beacon.iBeaconID || index}>
                             {editingId === beacon.iBeaconID ? (
                                 <>
-                                    <td><input type="text" name="MacAddress" value={editFormData.MacAddress} onChange={handleEditFormChange} /></td>
-                                    <td>
+                                    <td data-label="MAC Address"><input type="text" name="MacAddress" value={editFormData.MacAddress} onChange={handleEditFormChange} /></td>
+                                    <td data-label="Acciones">
                                         <div className='containerButton'>
                                             <img onClick={() => handleSaveClick(beacon.iBeaconID)} src='img/save.png' alt="Guardar" />
                                             <img onClick={handleCancelClick} src='img/cancelled.png' alt="Cancelar" />
@@ -166,8 +166,8 @@ export const BeaconsTable = memo(() => {
                                 </>
                             ) : (
                                 <>
-                                    <td>{beacon.MacAddress}</td>
-                                    <td>
+                                    <td data-label="Detalle">{beacon.MacAddress}</td>
+                                    <td data-label="Detalle">
                                         <div className='containerButton'>
                                             <img
                                                 onClick={() => handleEditClick(beacon)}
@@ -219,15 +219,15 @@ export const BeaconsTable = memo(() => {
                         <tbody>
                             {filteredData.map((beacon,index) => (
                                 <tr key={beacon.iBeaconID || index}>
-                                    <td>{beacon.MacAddress}</td>
-                                    <td>{beacon.BleNo}</td>
-                                    <td>{beacon.BleName}</td>
-                                    <td>{beacon.iBeaconUuid}</td>
-                                    <td>{beacon.iBeaconMajor}</td>
-                                    <td>{beacon.iBeaconMinor}</td>
-                                    <td>{beacon.Rssi}</td>
-                                    <td>{beacon.iBeaconTxPower}</td>
-                                    <td>{beacon.Battery}%</td>
+                                    <td data-label="MAC Address">{beacon.MacAddress}</td>
+                                    <td data-label="BLE No">{beacon.BleNo}</td>
+                                    <td data-label="BLE Name">{beacon.BleName}</td>
+                                    <td data-label="UUID">{beacon.iBeaconUuid}</td>
+                                    <td data-label="Major">{beacon.iBeaconMajor}</td>
+                                    <td data-label="Minor">{beacon.iBeaconMinor}</td>
+                                    <td data-label="RSSI">{beacon.Rssi}</td>
+                                    <td data-label="Tx Power">{beacon.iBeaconTxPower}</td>
+                                    <td data-label="Battery">{beacon.Battery}%</td>
                                 </tr>
                             ))}
                         </tbody>

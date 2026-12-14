@@ -270,12 +270,12 @@ const UsersTable = memo(() => {
                         <tr key={user.PersonaID || `tablaUser${index}`}>
                             {editingId === user.PersonaID ? (
                                 <>
-                                    <td><input type="text" required value={editFormData.Nombre} name="Nombre" onChange={handleEditFormChange} /></td>
-                                    <td><input type="text" required value={editFormData.Apellido} name="Apellido" onChange={handleEditFormChange} /></td>
-                                    <td><input type="text" required value={editFormData.Dni} name="Dni" onChange={handleEditFormChange} /></td>
-                                    <td><input type="text" required value={editFormData.Cargo} name="Cargo" onChange={handleEditFormChange} /></td>
-                                    <td><input type="text" required value={editFormData.Empresa} name="Empresa" onChange={handleEditFormChange} /></td>
-                                    <td>
+                                    <td data-label="Nombre"><input type="text" required value={editFormData.Nombre} name="Nombre" onChange={handleEditFormChange} /></td>
+                                    <td data-label="Apellido"><input type="text" required value={editFormData.Apellido} name="Apellido" onChange={handleEditFormChange} /></td>
+                                    <td data-label="Documento"><input type="text" required value={editFormData.Dni} name="Dni" onChange={handleEditFormChange} /></td>
+                                    <td data-label="Puesto"><input type="text" required value={editFormData.Cargo} name="Cargo" onChange={handleEditFormChange} /></td>
+                                    <td data-label="Empresa"><input type="text" required value={editFormData.Empresa} name="Empresa" onChange={handleEditFormChange} /></td>
+                                    <td data-label="Acciones">
                                         <div className='containerButton'>
                                             <img onClick={() => handleSaveClick(user.PersonaID)} src='img/save.png' alt="Guardar" />
                                             <img onClick={handleCancelClick} src='img/cancelled.png' alt="Cancelar" />
@@ -284,12 +284,12 @@ const UsersTable = memo(() => {
                                 </>
                             ) : (
                                 <>
-                                    <td>{user.Nombre}</td>
-                                    <td>{user.Apellido}</td>
-                                    <td>{user.Dni}</td>
-                                    <td>{user.Cargo}</td>
-                                    <td>{user.Empresa}</td>
-                                    <td>
+                                    <td data-label="Detalle">{user.Nombre}</td>
+                                    <td data-label="Detalle">{user.Apellido}</td>
+                                    <td data-label="Detalle">{user.Dni}</td>
+                                    <td data-label="Detalle">{user.Cargo}</td>
+                                    <td data-label="Detalle">{user.Empresa}</td>
+                                    <td data-label="Detalle">
                                         <div className='containerButton'>
                                             <img onClick={() => handleEditClick(user)} src='img/edit.png' alt="Editar" />
                                             <img onClick={() => handleDelete(user.PersonaID)} src='img/delete.png' alt="Eliminar" />
@@ -348,11 +348,11 @@ const UsersTable = memo(() => {
                         <tbody>
                             {filteredData.map((user, index) => (
                                 <tr key={user.PersonaID || `tablaUser2${index}`}>
-                                    <td>{user.Nombre}</td>
-                                    <td>{user.Apellido}</td>
-                                    <td>{user.Dni}</td>
-                                    <td>{user.Cargo}</td>
-                                    <td>{user.Empresa}</td>
+                                    <td data-label="Nombre">{user.Nombre}</td>
+                                    <td data-label="Apellido">{user.Apellido}</td>
+                                    <td data-label="DNI">{user.Dni}</td>
+                                    <td data-label="Cargo">{user.Cargo}</td>
+                                    <td data-label="Empresa">{user.Empresa}</td>
                                 </tr>
                             ))}
                         </tbody>

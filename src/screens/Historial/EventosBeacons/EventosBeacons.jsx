@@ -114,12 +114,12 @@ const EventosBeacons = memo(() => {
         <tbody>
           {eventosActuales.map((evento, index) => (
             <tr key={`${index}Evento1`}>
-              <td>{index + 1 + (paginaActual - 1) * eventosPorPagina}</td>
-              <td>{evento.usuario}</td>
-              <td>{evento.macBeacon}</td>
-              <td>{new Date(evento.fechaHora).toLocaleString()}</td>
-              <td>{evento.ubicacion}</td>
-              <td>{evento.tipoEvento}</td>
+              <td data-label="#">{index + 1 + (paginaActual - 1) * eventosPorPagina}</td>
+              <td data-label="Usuario">{evento.usuario}</td>
+              <td data-label="MacAddress Beacon">{evento.macBeacon}</td>
+              <td data-label="Fecha y Hora">{new Date(evento.fechaHora).toLocaleString()}</td>
+              <td data-label="Ubicación">{evento.ubicacion}</td>
+              <td data-label="Tipo de Evento">{evento.tipoEvento}</td>
             </tr>
           ))}
         </tbody>

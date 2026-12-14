@@ -152,10 +152,10 @@ const AssignBeaconTable = memo(() => {
                     {filteredData.map((assignment, index) => {
                         return (
                             <tr key={assignment.AsignacionID || index}>
-                                <td>{assignment.PersonaName}</td>
-                                <td>{assignment.BeaconMac}</td>
-                                <td>{formatLocalDateTime(assignment.Timestamp)}</td>
-                                <td>
+                                <td data-label="Persona">{assignment.PersonaName}</td>
+                                <td data-label="Beacon">{assignment.BeaconMac}</td>
+                                <td data-label="Fecha y Hora de Asignación">{formatLocalDateTime(assignment.Timestamp)}</td>
+                                <td data-label="Acciones">
                                     <div className='containerButton'>
                                         {import.meta.env.VITE_STATIC_DEMO === 'true' && <button type="button" onClick={() => setEditing(assignment)}>Editar</button>}
                                         <img onClick={() => handleDelete(assignment.AsignacionID)} src='img/delete.png' alt="Eliminar" />
@@ -222,9 +222,9 @@ const AssignBeaconTable = memo(() => {
                     <tbody>
                         {modalFilteredData.map((assignment, index) => (
                             <tr key={assignment.AsignacionID || index}>
-                                <td>{assignment.PersonaName}</td>
-                                <td>{assignment.BeaconMac}</td>
-                                <td>{formatLocalDateTime(assignment.Timestamp)}</td>
+                                <td data-label="Persona">{assignment.PersonaName}</td>
+                                <td data-label="Beacon">{assignment.BeaconMac}</td>
+                                <td data-label="Fecha y Hora de Asignación">{formatLocalDateTime(assignment.Timestamp)}</td>
                             </tr>
                         ))}
                     </tbody>

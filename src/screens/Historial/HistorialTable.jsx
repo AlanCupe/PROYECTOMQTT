@@ -122,11 +122,11 @@ const HistorialTable = memo(() => {
                 <tbody>
                     {currentItems.map((entry, index) => (
                         <tr key={`${index}historial`}>
-                            <td>{index + 1 + (currentPage - 1) * itemsPerPage}</td>
-                            <td>{entry.PersonaName}</td>
-                            <td>{entry.BeaconMac}</td>
-                            <td>{formatDate(entry.fechaAsignacion)}</td>
-                            <td>{entry.fechaBaja ? formatDate(entry.fechaBaja) : 'N/A'}</td>
+                            <td data-label="#">{index + 1 + (currentPage - 1) * itemsPerPage}</td>
+                            <td data-label="Persona">{entry.PersonaName}</td>
+                            <td data-label="Beacon">{entry.BeaconMac}</td>
+                            <td data-label="Fecha de Asignación">{formatDate(entry.fechaAsignacion)}</td>
+                            <td data-label="Fecha de Baja">{entry.fechaBaja ? formatDate(entry.fechaBaja) : 'N/A'}</td>
                         </tr>
                     ))}
                 </tbody>
