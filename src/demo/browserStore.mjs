@@ -43,7 +43,7 @@ export function createBrowserStore() {
         beacons.forEach(device => { const gatewayId = (device.iBeaconID - 1) % gateways.length + 1; positions.set(device.iBeaconID, gatewayId); add(device.iBeaconID - 1, gatewayId, 'Entrada'); });
     }
     reset();
-    const status = () => ({ enabled: true, source: 'browser', processed: sequence, records: events.length });
+    const status = () => ({ enabled: true, source: 'browser', processed: sequence, records: events.length, assigned: assignments.length, unassigned: people.filter(person => !assignments.some(row => row.PersonaID === person.PersonaID)).length });
     function mutate(resource, id, method, body) {
         const { rows, key, required } = resources[resource];
         const index = rows.findIndex(row => row[key] === id);

@@ -62,6 +62,7 @@ export function DemoPanel() {
         </button>{' '}
         <button disabled={busy} onClick={() => simulate('reset')}>Reiniciar demo</button>
         <span style={{ marginLeft: 16 }}>{status.source === 'browser' ? 'Eventos simulados' : 'Eventos procesados una vez en el servidor'}: {status.processed}</span>
+        {status.source === 'browser' && <span style={{ marginLeft: 16 }}>Asignados: {status.assigned} ? Sin asignar: {status.unassigned}</span>}
         {error && <p role="alert">{error}</p>}
     </section>;
 }
