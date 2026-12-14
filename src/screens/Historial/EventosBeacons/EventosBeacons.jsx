@@ -97,13 +97,9 @@ const EventosBeacons = memo(() => {
         macs={macs}
         ubicaciones={ubicaciones}
         tiposEvento={tiposEvento}
+        total={eventosFiltrados.length}
+        onExport={() => exportarAExcel(eventosFiltrados, "eventos_filtrados")}
       />
-      <button className="btnHistorialEventos"
-        onClick={() => exportarAExcel(eventosFiltrados, "eventos_filtrados")}
-      >
-        Descargar Filtrado 
-      </button>
-      <p className="contadorRows">Total: {eventosFiltrados.length}</p>
       <div className="table-scroll" role="region" aria-label="Tabla de datos" tabIndex={0}><table>
         <thead>
           <tr>

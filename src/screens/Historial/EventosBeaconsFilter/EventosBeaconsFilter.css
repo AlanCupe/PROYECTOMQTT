@@ -1,100 +1,12 @@
-.form-EventosBeaconsFilter {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-evenly;
-    max-width: 100%;
-    margin: 0 auto;
-    padding: 20px;
-    background-color: #f9f9f9;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    column-gap: 10px;
-}
 
-.form-EventosBeaconsFilter h2 {
-    width: 100%;
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-.form-EventosBeaconsFilter .form-group {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    width: 23%;
-    column-gap: 5px;
-    input[type="datetime-local"]{
-        height: 37px;
-        border: none;
-        border-radius: 8px;
-        width: 100%;
-    }
-}
-
-.form-EventosBeaconsFilter .form-group label {
-   
-    font-family: "HindVadodara-Light";
-    color: #0056b3;
-    width: 12%;
-}
-
-.form-EventosBeaconsFilter .form-group .input-container {
-    display: flex;
-    flex-direction: row;
-    width: 100%;
-    justify-content: space-between;
-}
-
-.form-EventosBeaconsFilter .form-group .input-container input,
-.form-EventosBeaconsFilter .form-group .input-container .select {
-    flex: 1;
-    padding: 8px;
-    margin-right: 10px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    width: 100%;
-}
-
-.form-EventosBeaconsFilter .button-container {
-    display: flex;
-    width: 100%;
-    justify-content: center;
-    gap: 10px;
-}
-
-.form-EventosBeaconsFilter button {
-    padding: 10px;
-    background-color: #17326D;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 16px;
-}
-
-.form-EventosBeaconsFilter button:hover {
-    background-color: #0056b3;
-}
-
-@media (max-width: 768px) {
-    .form-EventosBeaconsFilter .form-group .input-container {
-        flex-direction: column;
-    }
-
-    .form-EventosBeaconsFilter .form-group .input-container input,
-    .form-EventosBeaconsFilter .form-group .input-container .select {
-        margin-right: 0;
-        margin-bottom: 10px;
-    }
-
-    .form-EventosBeaconsFilter .button-container {
-        flex-direction: column;
-    }
-
-    .form-EventosBeaconsFilter button {
-        width: 100%;
-        margin-top: 10px;
-    }
-}
+.event-filter-card { padding: clamp(14px, 3vw, 24px); margin-bottom: 18px; }
+.event-filter-card h2 { font-size: 1.2rem; margin: 0 0 16px; }
+.event-filter-options { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,185px),1fr)); gap: 14px; }
+.event-field { min-width: 0; display: grid; gap: 6px; }
+.event-field label, .event-filter-dates legend { font-size: .875rem; font-weight: 650; }
+.event-filter-dates { min-inline-size: 0; border: 0; margin: 18px 0 0; padding: 0; }
+.event-filter-dates legend { margin-bottom: 8px; }
+.event-field input { width: 100%; }
+.event-filter-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border-top: 1px solid #dce5ef; margin-top: 18px; padding-top: 14px; }
+.event-filter-actions span { margin-inline-end: auto; color: #455b74; }
+@media (max-width: 520px) { .event-filter-actions span { flex-basis: 100%; } .event-filter-actions button { flex: 1 1 125px; } }
