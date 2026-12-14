@@ -77,13 +77,13 @@ export const GatewayTable = memo(() => {
             <td>
               {editGateway && editGateway.Timestamp === gateway.Timestamp ? (
                 <div className='containerButton'>
-                  <img onClick={handleSave} src='/img/save.png' alt="Save" />
-                  <img onClick={handleCancelClick} src='/img/cancelled.png' alt="Cancel" />
+                  <img onClick={handleSave} src='img/save.png' alt="Save" />
+                  <img onClick={handleCancelClick} src='img/cancelled.png' alt="Cancel" />
                 </div>
               ) : (
                 <div className='containerButton'>
-                  <img onClick={() => handleEdit(gateway)} src='/img/edit.png' alt="Edit" />
-                  <img onClick={() => handleDelete(gateway.GatewayID)} src='/img/delete.png' alt="Delete" />
+                  <img onClick={() => handleEdit(gateway)} src='img/edit.png' alt="Edit" />
+                  <img onClick={() => handleDelete(gateway.GatewayID)} src='img/delete.png' alt="Delete" />
                 </div>
               )}
             </td>

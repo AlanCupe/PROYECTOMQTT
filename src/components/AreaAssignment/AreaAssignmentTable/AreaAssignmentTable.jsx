@@ -171,13 +171,13 @@ export const AreaAssignmentTable = memo(() => {
               <td>
                 {editData && editData.id === item.id ? (
                   <div className='containerButton'>
-                    <img onClick={handleSave} src='/img/save.png' alt="Guardar" />
-                    <img onClick={handleCancelClick} src='/img/cancelled.png' alt="Cancelar" />
+                    <img onClick={handleSave} src='img/save.png' alt="Guardar" />
+                    <img onClick={handleCancelClick} src='img/cancelled.png' alt="Cancelar" />
                   </div>
                 ) : (
                   <div className='containerButton'>
-                    <img onClick={() => handleEdit(item)} src='/img/edit.png' alt="Editar" />
-                    <img onClick={() => handleDelete(item.id)} src='/img/delete.png' alt="Eliminar" />
+                    <img onClick={() => handleEdit(item)} src='img/edit.png' alt="Editar" />
+                    <img onClick={() => handleDelete(item.id)} src='img/delete.png' alt="Eliminar" />
                   </div>
                 )}
               </td>

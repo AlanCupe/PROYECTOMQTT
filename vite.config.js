@@ -7,6 +7,7 @@ loadEnv();
 
 export default defineConfig({
   plugins: [react()],
+  base: process.env.VITE_STATIC_DEMO === 'true' ? '/PROYECTOMQTT/' : '/',
   server: {
     host: '0.0.0.0'||process.env.VITE_HOST || 'localhost',
     port: 5173,

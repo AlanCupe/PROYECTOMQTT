@@ -32,10 +32,10 @@ export function DemoPanel() {
     };
     return <section style={{ padding: '16px 24px', background: '#102d36', color: '#fff', position: 'relative', zIndex: 1000 }}>
         <strong>Demostracion con datos ficticios</strong>
-        <p>Sin equipos ni base de datos reales. Registros administrativos de solo lectura.</p>
+        <p>{status.source === 'browser' ? 'Simulacion en este navegador. No conecta con equipos ni servidores reales. Los datos se reinician al recargar.' : 'Sin equipos ni base de datos reales.'} Registros administrativos de solo lectura.</p>
         <button disabled={busy} onClick={() => simulate('step')}>Simular deteccion</button>{' '}
         <button disabled={busy} onClick={() => simulate('reset')}>Reiniciar demo</button>
-        <span style={{ marginLeft: 16 }}>Eventos procesados una vez en el servidor: {status.processed}</span>
+        <span style={{ marginLeft: 16 }}>{status.source === 'browser' ? 'Eventos simulados' : 'Eventos procesados una vez en el servidor'}: {status.processed}</span>
         {error && <p role="alert">{error}</p>}
     </section>;
 }

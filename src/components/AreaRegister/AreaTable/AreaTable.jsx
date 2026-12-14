@@ -52,8 +52,8 @@ export const AreaTable = memo(() => {
                 <>
                
                 <div className='containerButton'>
-                                    <img onClick={handleSave} src='/img/save.png'/>
-                                   <img onClick={handleCancelClick} src="/img/cancelled.png"/>
+                                    <img onClick={handleSave} src='img/save.png'/>
+                                   <img onClick={handleCancelClick} src="img/cancelled.png"/>
 
 
                                     </div>
@@ -62,11 +62,11 @@ export const AreaTable = memo(() => {
               ) : (
                 <>
                   <div className="containerButton">
-                    <img onClick={() => handleEdit(area)} src="/img/edit.png" />
+                    <img onClick={() => handleEdit(area)} src="img/edit.png" />
 
                     <img
                       onClick={() => handleDelete(area.AreaID)}
-                      src="/img/delete.png"
+                      src="img/delete.png"
                     />
                   </div>
                 </>

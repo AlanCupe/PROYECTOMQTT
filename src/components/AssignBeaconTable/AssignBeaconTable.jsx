@@ -136,7 +136,7 @@ const AssignBeaconTable = memo(() => {
         <div>
             <h2 className='tituloTabla'>ASIGNACIONES</h2>
             <div className='filters'>
-                <button className='btn-filter flex' onClick={() => setModalIsOpen(true)}><img src='/img/filtrar.png' width={"10px"}/>Filtrar y Descargar</button>
+                <button className='btn-filter flex' onClick={() => setModalIsOpen(true)}><img src='img/filtrar.png' width={"10px"}/>Filtrar y Descargar</button>
                 <button className='btnDelete' onClick={handleDeleteAll}>❌ Eliminar Todas las Asignaciones</button>
             </div>
             <table className='tabla'>
@@ -157,7 +157,7 @@ const AssignBeaconTable = memo(() => {
                                 <td>{formatLocalDateTime(assignment.Timestamp)}</td>
                                 <td>
                                     <div className='containerButton'>
-                                        <img onClick={() => handleDelete(assignment.AsignacionID)} src='/img/delete.png' alt="Eliminar" />
+                                        <img onClick={() => handleDelete(assignment.AsignacionID)} src='img/delete.png' alt="Eliminar" />
                                     </div>
                                 </td>
                             </tr>

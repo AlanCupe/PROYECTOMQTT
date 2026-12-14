@@ -1,5 +1,9 @@
 # Seguimiento de personal con beacons y MQTT
 
+## [Abrir demo interactiva](https://alancupe.github.io/PROYECTOMQTT/)
+
+La demo de GitHub Pages usa datos ficticios y eventos locales del navegador. No ejecuta Node.js, SQL Server ni una conexion MQTT/WebSocket real. El modo completo con backend se conserva en este repositorio.
+
 Proyecto desarrollado por Alan Diego Cupe Soto. Integra lecturas de gateways y beacons BLE, registro de personas, asignación de dispositivos a áreas e historial de entradas y salidas.
 
 ## Tecnologías
@@ -67,3 +71,5 @@ Ejecutar `npm install`, `npm run build` y `npm run demo`. Abrir http://127.0.0.1
 No se necesita .env, SQL Server ni broker MQTT. El boton Simular deteccion genera un evento en el servidor y WebSocket actualiza los navegadores abiertos. Abrir dos ventanas y comprobar que el contador sube una sola vez por pulsacion. Reiniciar demo restaura los datos iniciales.
 
 La demo utiliza el mismo receptor secuencial con un transporte MQTT simulado y un almacenamiento en memoria. No comprueba el controlador SQL ni una conexion MQTT real. Incluye tres personas ficticias y dos zonas. Los formularios administrativos son de solo lectura y los datos desaparecen al reiniciar el proceso. Los identificadores de evento de la demo evitan repeticiones en memoria. Esa proteccion aun no se implementa de forma persistente en produccion.
+
+Para generar la demo de GitHub Pages, ejecutar `npm run build:pages`. Se publica el contenido de dist en la rama gh-pages.
