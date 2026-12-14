@@ -7,11 +7,15 @@ const CHECK_INTERVAL = 20000;
 
 const handleMQTTMessage = async (req, res) => {
     const { topic, message } = req.body;
+    if (typeof topic !== 'string' || !/^\/gw\/[^/]+\/status$/.test(topic) || typeof message !== 'string') {
+        return res.status(400).json({ error: 'Mensaje MQTT inv?lido' });
+    }
     const gatewayMac = topic.split('/')[2];
     const now = new Date();
 
     try {
         const parsedMessage = JSON.parse(message);
+        if (!Array.isArray(parsedMessage)) throw new Error('Se esperaba una lista');
         const detectedBeacons = new Set();
 
         for (const item of parsedMessage) {

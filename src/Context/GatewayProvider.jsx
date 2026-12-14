@@ -1,3 +1,4 @@
+import { subscribeTracking, coalesceRefresh } from '../services/trackingEvents';
 import React, { createContext, useState, useEffect } from 'react';
 import axios from 'axios';
 import { API_URL } from '../config';
@@ -13,20 +14,9 @@ export const GatewayProvider = ({ children }) => {
 
 
     useEffect(() => {
-        const fetchGateways = async () => {
-            const response = await axios.get(`/gatewayregister`);
-            const gatewaysWithStatus = response.data.map(gateway => {
-                const isOnline = new Date() - new Date(gateway.LastHeartbeat) < 7000; // 10 seg
-                return { ...gateway, isOnline };
-            });
-            setGateways(gatewaysWithStatus);
-        };
-
-        fetchGateways(); // Fetch initially
-
-        const interval = setInterval(fetchGateways, 500); // Poll every 10 seconds
-
-        return () => clearInterval(interval); // Cleanup on unmount
+        const refresh = coalesceRefresh(fetchGateways);
+        const unsubscribe = subscribeTracking(refresh);
+        return () => { refresh.dispose(); unsubscribe(); };
     }, []);
 
     useEffect(() => {
@@ -42,9 +32,26 @@ export const GatewayProvider = ({ children }) => {
         fetchAllData();
     }, []);
 
+    useEffect(() => {
+        const deadlines = gateways.filter(gateway => gateway.isOnline && !gateway.Simulation)
+            .map(gateway => new Date(gateway.LastHeartbeat).getTime() + 7000);
+        if (!deadlines.length) return;
+        const timeout = setTimeout(() => {
+            const now = Date.now();
+            setGateways(previous => previous.map(gateway => ({
+                ...gateway,
+                isOnline: gateway.Simulation ? gateway.isOnline : now - new Date(gateway.LastHeartbeat).getTime() < 7000,
+            })));
+        }, Math.max(0, Math.min(...deadlines) - Date.now()));
+        return () => clearTimeout(timeout);
+    }, [gateways]);
+
     const fetchGateways = async () => {
         const response = await axios.get(`/gatewayregister`);
-        setGateways(response.data);
+        setGateways(response.data.map(gateway => ({
+            ...gateway,
+            isOnline: gateway.Simulation ? gateway.isOnline : Date.now() - new Date(gateway.LastHeartbeat).getTime() < 7000,
+        })));
     };
 
     const fetchAreas = async () => {

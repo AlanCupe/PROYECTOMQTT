@@ -127,12 +127,13 @@ export const Dashboard = memo(() => {
 
     const handleDownloadExcel = async () => {
         try {
-            const response = await fetch(`/historial/eventosexcel`, {
+            const response = await fetch(`/historial1/eventosexcel`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
                 }
             });
+            if (!response.ok) throw new Error('No se pudo descargar el reporte');
             const blob = await response.blob();
             const url = window.URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -141,6 +142,7 @@ export const Dashboard = memo(() => {
             document.body.appendChild(a);
             a.click();
             a.remove();
+            window.URL.revokeObjectURL(url);
         } catch (error) {
             console.error('Error al descargar el archivo Excel:', error);
         }
@@ -158,7 +160,7 @@ export const Dashboard = memo(() => {
     return (
         <>  
         <div className='chartsContainer'>
-       <h1 className='tituloTabla'>SISTEMA DE CONTROL DE ACCESO DE LA U.M. TICLIO</h1>
+       <h1 className='tituloTabla'>SEGUIMIENTO DE PERSONAL Y DISPOSITIVOS</h1>
     
       
         <div className='countsContainer'>

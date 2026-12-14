@@ -20,11 +20,12 @@ app.use(cors({
 
 
 app.use(express.json());
+app.get('/demo/status', (req, res) => res.json({ enabled: false }));
 
 app.use(express.static(path.join(__dirname, 'dist')));
 
 
-const mqttRoutes = require('./src/routes/mqttRoutes');
+
 const personRoutes = require('./src/routes/personRoutes');
 const beaconRoutes = require('./src/routes/beaconRoutes');
 const assignBeacons = require('./src/routes/assignBeacons');
@@ -41,7 +42,7 @@ const historialRoutes = require('./src/routes/historialRoutes');
 
 
 
-app.use('/mqtt', mqttRoutes);
+app.use('/mqtt', (req, res) => res.status(410).json({ error: 'La recepci?n MQTT se realiza en el servidor' }));
 app.use('/personas', personRoutes);
 app.use('/beacons', beaconRoutes);
 app.use('/assignbeacon', assignBeacons);
@@ -60,6 +61,12 @@ app.get('*', (req, res) => {
     res.sendFile(path.join(__dirname, 'dist', 'index.html'));
 });
 
-app.listen(PORT,'0.0.0.0', () => {
-    console.log(`Servidor escuchando en el puerto http://localhost:${PORT}`);
-});
+const http = require('node:http');
+const { startTracking } = require('./src/services/startTracking');
+const server = http.createServer(app);
+startTracking(server).then(tracking => {
+    server.listen(PORT, '0.0.0.0', () => console.log(`Servidor en puerto ${PORT}`));
+    const shutdown = () => { tracking.close(); server.close(() => process.exit(0)); };
+    process.once('SIGTERM', shutdown);
+    process.once('SIGINT', shutdown);
+}).catch(error => { console.error('No se pudo iniciar:', error.message); process.exit(1); });
