@@ -1,6 +1,6 @@
 export function createBrowserStore() {
     const names = ['Carlos Mendoza', 'Luis Quispe', 'Jorge Salazar', 'Miguel Torres', 'Ana Rojas', 'Rosa Huaman', 'Pedro Castillo'];
-    const areas = ['Voladura', 'Taller', 'Chancado', 'Almacen', 'Planta concentradora', 'Bocamina', 'Sala de control', 'Servicios auxiliares'].map((Nombre, index) => ({ AreaID: index + 1, Nombre }));
+    const areas = ['Voladura', 'Taller', 'Chancado'].map((Nombre, index) => ({ AreaID: index + 1, Nombre }));
     const gateways = areas.map(area => ({ GatewayID: area.AreaID, MacAddress: `DE000000000${area.AreaID}`, Simulation: true, isOnline: true, LastHeartbeat: new Date().toISOString(), Timestamp: new Date().toISOString(), GatewayFree: 100, GatewayLoad: 0 }));
     const people = [];
     const beacons = [];

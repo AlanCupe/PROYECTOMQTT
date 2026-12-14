@@ -48,10 +48,10 @@ test('CRUD simulado de personas, beacons, gateways, areas y asignaciones', async
     remove('/arearegister', area.AreaID);
     assert.equal(request('/personas').total, 7);
     assert.equal(request('/beacons').length, 7);
-    assert.equal(request('/gatewayregister').length, 8);
-    assert.equal(request('/arearegister').length, 8);
+    assert.equal(request('/gatewayregister').length, 3);
+    assert.equal(request('/arearegister').length, 3);
     assert.equal(request('/assignbeacon').total, 6);
-    assert.equal(request('/asignaciongatewaysareas').length, 8);
+    assert.equal(request('/asignaciongatewaysareas').length, 3);
 });
 
 test('Los datos iniciales tienen seis asignados y un beacon sin asignar', async () => {
