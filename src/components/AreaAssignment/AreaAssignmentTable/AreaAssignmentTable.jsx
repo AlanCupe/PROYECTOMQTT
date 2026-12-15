@@ -1,3 +1,4 @@
+import ReportButton from '../../ReportButton';
 import React, { useContext, useState, memo, useEffect } from "react";
 import Modal from 'react-modal';
 import { AreaAssigmentContext } from "../../../Context/AreaAssigmentProvider";
@@ -83,7 +84,7 @@ export const AreaAssignmentTable = memo(() => {
 
   return (
     <div>
-      <button className="btn-filter" onClick={() => setModalIsOpen(true)}>Ver y Descargar Reporte</button>
+      <ReportButton onClick={() => setModalIsOpen(true)} />
       <Modal
         isOpen={modalIsOpen}
         onRequestClose={() => setModalIsOpen(false)}

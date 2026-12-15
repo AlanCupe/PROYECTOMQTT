@@ -1,3 +1,4 @@
+import ReportButton from '../../components/ReportButton';
 import React, { useState, useContext, useMemo, memo, useEffect } from 'react';
 import { UserContext } from '../../Context/UserProvider';
 import Modal from 'react-modal';
@@ -255,7 +256,7 @@ const UsersTable = memo(() => {
                 <h2 className="tituloTabla">PERSONAL REGISTRADO</h2>
             </div>
             <div className="filters">
-                <button className='btn-filter flex' onClick={fetchReportData}><img src='img/filtrar.png' alt='filtro' width={"10px"}/> Filtrar y Descargar</button>
+                <ReportButton onClick={fetchReportData} />
                 <button className='btnDelete' onClick={handleDeleteAll}>❌ Eliminar Todo</button>
             </div>
             <div className="table-scroll" role="region" aria-label="Tabla de datos" tabIndex={0}><table className="tabla">

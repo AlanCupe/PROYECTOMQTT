@@ -1,3 +1,4 @@
+import ReportButton from '../ReportButton';
 import React, { useState, useContext, useEffect, memo } from 'react';
 import { BeaconContext } from '../../Context/BeaconProvider';
 import Modal from 'react-modal';
@@ -142,7 +143,7 @@ export const BeaconsTable = memo(() => {
         <div>
             <div>
                 <h2 className='tituloTabla'>BEACONS REGISTRADOS</h2>
-                <button className='btn-filter' onClick={() => setModalIsOpen(true)}>Filtrar y Descargar</button>
+                <ReportButton onClick={() => setModalIsOpen(true)} />
             </div>
             <div className="table-scroll" role="region" aria-label="Tabla de datos" tabIndex={0}><table className='tabla'>
                 <thead>

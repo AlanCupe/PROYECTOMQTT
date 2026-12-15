@@ -179,3 +179,13 @@ form { min-width: 0; max-width: 100%; }
 .main .tituloTabla { text-transform: none; }
 .demo-panel.demo-panel { padding: 12px 20px; }
 @container (max-width: 720px) { .main .table-scroll tbody td { padding-block: 5px; } }
+
+.main .report-button {
+ display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+ width: auto; max-width: 100%; min-height: 44px; padding: 10px 16px;
+ border: 1px solid #16496c; border-radius: 8px; background: #16496c; color: #fff;
+ font: 600 .875rem/1.3 system-ui, sans-serif; box-shadow: none; cursor: pointer;
+}
+.main .report-button svg { flex: 0 0 20px; width: 20px; height: 20px; }
+.main .report-button:hover { background: #103b59; border-color: #103b59; }
+.main .report-button:focus-visible { outline: 3px solid #479ae8; outline-offset: 3px; }

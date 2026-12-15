@@ -1,3 +1,4 @@
+import ReportButton from '../ReportButton';
 import React, { useContext, useState, memo, useEffect } from 'react';
 import Swal from 'sweetalert2';
 import { AssignBeaconContext } from '../../Context/AssignBeaconProvider';
@@ -136,7 +137,7 @@ const AssignBeaconTable = memo(() => {
         <div>
             <h2 className='tituloTabla'>ASIGNACIONES</h2>
             <div className='filters'>
-                <button className='btn-filter flex' onClick={() => setModalIsOpen(true)}><img src='img/filtrar.png' width={"10px"}/>Filtrar y Descargar</button>
+                <ReportButton onClick={() => setModalIsOpen(true)} />
                 <button className='btnDelete' onClick={handleDeleteAll}>❌ Eliminar Todas las Asignaciones</button>
             </div>
             <div className="table-scroll" role="region" aria-label="Tabla de datos" tabIndex={0}><table className='tabla'>
